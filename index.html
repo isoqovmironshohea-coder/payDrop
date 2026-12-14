@@ -613,16 +613,37 @@
 
     /* Form Controls */
     .field-label { font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 6px; display: block; }
+    input, textarea, select, .input {
+      touch-action: manipulation;
+      -webkit-user-select: text;
+      user-select: text;
+      pointer-events: auto;
+    }
     .input {
       width: 100%;
       padding: 12px 14px;
       border-radius: 14px;
       border: 1.5px solid var(--border);
-      background: var(--card);
+      background: var(--card-solid);
       color: var(--text);
       font-size: 14px;
       font-weight: 600;
       outline: none;
+    }
+    .adm-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+    .adm-tabs::-webkit-scrollbar { display: none; }
+    .adm-sec { display: none; }
+    .adm-sec.active { display: block; }
+    .adm-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini-btn { border: none; border-radius: 10px; padding: 7px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; color: #fff; }
+    .mini-ok { background: #10b981; }
+    .mini-err { background: #ef4444; }
+    .mini-pri { background: #6366f1; }
+    .fav-btn {
+      position: absolute; left: 5px; top: 5px; z-index: 3;
+      width: 24px; height: 24px; border-radius: 50%; border: none;
+      background: rgba(17,24,39,0.65); color: #fff; font-size: 12px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .input:focus { border-color: var(--accent); }
     .btn-primary {
@@ -819,6 +840,7 @@
         <button class="pill-btn" id="langBtn" onclick="toggleLang()">UZ</button>
         <button class="pill-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
         <button class="pill-btn active" id="rainBtn" onclick="toggleRain()">🌧</button>
+        <button class="pill-btn" id="admTopBtn" style="display:none;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border:none" onclick="openAdminTab()">⚙️</button>
       </div>
     </div>
 
@@ -875,6 +897,7 @@
       </div>
       <div class="chips-row" id="catChips">
         <button class="chip active" onclick="setCat('all', this)">Barchasi</button>
+        <button class="chip" onclick="setCat('fav', this)">❤️ Sevimlilar</button>
         <button class="chip" onclick="setCat('topup', this)">To'ldirish</button>
         <button class="chip" onclick="setCat('gift', this)">Sovg'a kartalari</button>
         <button class="chip" onclick="setCat('steam', this)">Steam & TG</button>
@@ -935,6 +958,143 @@
           <div class="list-card" style="margin:0"><div style="font-size:11px;color:var(--muted)">Balans</div><div style="font-size:16px;font-weight:800" id="profBal">0 so'm</div></div>
           <div class="list-card" style="margin:0"><div style="font-size:11px;color:var(--muted)">Jami xarid</div><div style="font-size:16px;font-weight:800" id="profSpent">0 so'm</div></div>
         </div>
+        <button class="btn-secondary" onclick="copyRefLink()">🔗 Referal havolani nusxalash</button>
+        <button class="btn-secondary" onclick="setApiBasePrompt()">🌐 Backend Server URL sozlash</button>
+        <button class="btn-primary" id="profAdmBtn" onclick="unlockAdminModal()">⚙️ Admin Panelga kirish</button>
+      </div>
+    </div>
+
+    <!-- VIEW: ADMIN PANEL -->
+    <div id="view-admin" class="view">
+      <div class="sec-head">
+        <div class="sec-title">⚙️ Admin Panel</div>
+        <button class="sec-link" onclick="loadAdminAll()">🔄 Yangilash</button>
+      </div>
+      <div class="adm-tabs">
+        <button class="chip active" onclick="switchAdmTab('stats', this)">📊 Kurs & Stat</button>
+        <button class="chip" onclick="switchAdmTab('pay', this)">💳 To'lov & Userbot</button>
+        <button class="chip" onclick="switchAdmTab('orders', this)">📦 Buyurtma & Narx</button>
+        <button class="chip" onclick="switchAdmTab('users', this)">👥 User & Admin</button>
+        <button class="chip" onclick="switchAdmTab('bot', this)">📣 Bot & API</button>
+      </div>
+
+      <!-- ADM 1: STATS & RATES -->
+      <div id="adm-sec-stats" class="adm-sec active">
+        <div class="rain-card" style="padding:14px;margin-bottom:12px" id="admStatsBox">Yuklanmoqda...</div>
+        <div class="rain-card" style="padding:16px">
+          <div style="font-weight:800;margin-bottom:8px">💵 Kurs, Ustama va Bonuslar</div>
+          <div class="adm-grid-2">
+            <div><label class="field-label">USD Kurs (so'm)</label><input class="input" id="admUsdRate" type="number" step="0.01" /></div>
+            <div><label class="field-label">Global Ustama (%)</label><input class="input" id="admMarkup" type="number" step="0.1" /></div>
+            <div><label class="field-label">Referal (%)</label><input class="input" id="admRefPct" type="number" step="0.1" /></div>
+            <div><label class="field-label">Keshbek (%)</label><input class="input" id="admCashPct" type="number" step="0.1" /></div>
+          </div>
+          <div class="adm-grid-2" style="margin-top:8px">
+            <div><label class="field-label">Texnik rejim (0/1)</label><input class="input" id="admMaintMode" type="number" min="0" max="1" /></div>
+            <div><label class="field-label">Texnik matn</label><input class="input" id="admMaintText" type="text" /></div>
+          </div>
+          <button class="btn-primary" onclick="admSaveRates()">💾 Kurs va Sozlamalarni Saqlash</button>
+        </div>
+      </div>
+
+      <!-- ADM 2: PAYMENTS, CARD & USERBOT -->
+      <div id="adm-sec-pay" class="adm-sec">
+        <div class="rain-card" style="padding:16px;margin-bottom:12px">
+          <div style="font-weight:800;margin-bottom:6px">💳 Karta Sozlamalari</div>
+          <label class="field-label">Karta raqami</label><input class="input" id="admCardNum" />
+          <label class="field-label">Karta egasi</label><input class="input" id="admCardHolder" />
+          <label class="field-label">Userbot kuzatuv botlari</label><input class="input" id="admWatchChats" />
+          <button class="btn-primary" onclick="admSaveCard()">💾 Kartani Saqlash</button>
+        </div>
+        <div class="rain-card" style="padding:16px;margin-bottom:12px">
+          <div style="font-weight:800;margin-bottom:6px">🤖 Userbot Akkaunt (<span id="admUbState">🔴</span>)</div>
+          <div class="adm-grid-2">
+            <div><label class="field-label">Telefon (+998...)</label><input class="input" id="admUbPhone" placeholder="+998901234567" /></div>
+            <div><label class="field-label">SMS Kod / 2FA</label><input class="input" id="admUbCode" placeholder="12345" /></div>
+          </div>
+          <input class="input" id="admUbPass" placeholder="2FA parol (agar bo'lsa)" style="margin-top:8px" />
+          <div class="adm-grid-2" style="margin-top:8px">
+            <button class="btn-secondary" style="margin:0" onclick="admUbSendCode()">📩 Kod yuborish</button>
+            <button class="btn-primary" style="margin:0" onclick="admUbVerify()">✅ Ulash</button>
+          </div>
+          <button class="btn-secondary" onclick="admUbDisc()">🔌 Userbotni uzish</button>
+        </div>
+        <div class="sec-head"><div class="sec-title" style="font-size:15px">⏳ To'lovlar</div></div>
+        <div id="admDepositsList"></div>
+      </div>
+
+      <!-- ADM 3: ORDERS & SKU OVERRIDE -->
+      <div id="adm-sec-orders" class="adm-sec">
+        <div class="rain-card" style="padding:16px;margin-bottom:12px">
+          <div style="font-weight:800;margin-bottom:6px">🏷 Alohida SKU Narxi / Yashirish</div>
+          <input class="input" id="admOvSku" placeholder="SKU ID" />
+          <div class="adm-grid-2" style="margin-top:8px">
+            <input class="input" id="admOvPct" type="number" step="0.1" placeholder="Ustama % (ixtiyoriy)" />
+            <input class="input" id="admOvFix" type="number" placeholder="Aniq so'm (ixtiyoriy)" />
+          </div>
+          <div class="adm-grid-2" style="margin-top:8px">
+            <button class="btn-primary" style="margin:0" onclick="admSaveOverride(false)">💾 Saqlash</button>
+            <button class="btn-secondary" style="margin:0" onclick="admRefreshCat()">🔄 Katalog Yangilash</button>
+          </div>
+        </div>
+        <div class="sec-head"><div class="sec-title" style="font-size:15px">📦 Oxirgi Buyurtmalar</div></div>
+        <div id="admOrdersList"></div>
+      </div>
+
+      <!-- ADM 4: USERS & ADMINS -->
+      <div id="adm-sec-users" class="adm-sec">
+        <div class="rain-card" style="padding:16px;margin-bottom:12px">
+          <div style="font-weight:800;margin-bottom:6px">💰 Balans / Bloklash</div>
+          <input class="input" id="admBalUser" placeholder="@username yoki Telegram ID" />
+          <input class="input" id="admBalDelta" type="number" placeholder="Summa (+50000 yoki -10000)" style="margin-top:8px" />
+          <div class="adm-grid-2" style="margin-top:8px">
+            <button class="btn-primary" style="margin:0" onclick="admAdjustBal()">💳 Balans O'zgartirish</button>
+            <button class="btn-secondary" style="margin:0" onclick="admSearchUsers()">🔍 User Qidirish</button>
+          </div>
+        </div>
+        <div id="admUsersList"></div>
+        <div class="rain-card" style="padding:16px;margin-top:12px">
+          <div style="font-weight:800;margin-bottom:6px">👑 Admin Qo'shish</div>
+          <div class="adm-grid-2">
+            <input class="input" id="admNewId" type="number" placeholder="Telegram ID" />
+            <input class="input" id="admNewUser" placeholder="@username" />
+          </div>
+          <button class="btn-primary" onclick="admAddAdmin()">➕ Admin Qo'shish</button>
+          <div id="admAdminsList" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <!-- ADM 5: BOT, PROMO, CHANNELS, BROADCAST & API -->
+      <div id="adm-sec-bot" class="adm-sec">
+        <div class="rain-card" style="padding:16px;margin-bottom:12px">
+          <div style="font-weight:800;margin-bottom:6px">🔌 YUPAY API Sozlamalari</div>
+          <input class="input" id="admApiUrl" placeholder="https://api.yupay.uz" />
+          <input class="input" id="admApiKey" placeholder="Yangi API kalit (ypk_...)" style="margin-top:8px" />
+          <button class="btn-primary" onclick="admSaveApi()">💾 API Saqlash</button>
+        </div>
+        <div class="rain-card" style="padding:16px;margin-bottom:12px">
+          <div style="font-weight:800;margin-bottom:6px">🎟 Promokod Yaratish</div>
+          <div class="adm-grid-2">
+            <input class="input" id="admPromoCode" placeholder="KOD (BONUS10)" />
+            <input class="input" id="admPromoSum" type="number" placeholder="Bonus so'm" />
+          </div>
+          <input class="input" id="admPromoMax" type="number" placeholder="Max ishlatish (50)" style="margin-top:8px" />
+          <button class="btn-primary" onclick="admCreatePromo()">➕ Promokod Yaratish</button>
+          <div id="admPromosList" style="margin-top:10px"></div>
+        </div>
+        <div class="rain-card" style="padding:16px;margin-bottom:12px">
+          <div style="font-weight:800;margin-bottom:6px">📢 Majburiy Kanal Qo'shish</div>
+          <input class="input" id="admChId" placeholder="Chat ID (@kanal yoki -100...)" />
+          <input class="input" id="admChTitle" placeholder="Kanal nomi" style="margin-top:8px" />
+          <input class="input" id="admChLink" placeholder="https://t.me/..." style="margin-top:8px" />
+          <button class="btn-primary" onclick="admAddChannel()">➕ Kanal Qo'shish</button>
+          <div id="admChannelsList" style="margin-top:10px"></div>
+        </div>
+        <div class="rain-card" style="padding:16px">
+          <div style="font-weight:800;margin-bottom:6px">📣 Broadcast (Hammaga xabar)</div>
+          <textarea class="input" id="admBcText" rows="3" placeholder="HTML xabar matni..."></textarea>
+          <button class="btn-primary" onclick="admSendBroadcast()">🚀 Yuborish</button>
+        </div>
       </div>
     </div>
   </div>
@@ -950,21 +1110,24 @@
 
   <!-- Game Purchase Modal -->
   <div class="modal-backdrop" id="gameModal" onclick="if(event.target===this) closeGameModal()">
-    <div class="sheet">
+    <div class="sheet" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div class="sheet-title" id="gmTitle">O'yin</div>
         <button class="close-btn" onclick="closeGameModal()">✕</button>
       </div>
-      <div id="gmSkus"></div>
-      <label class="field-label">Player ID / Login</label>
-      <input type="text" class="input" id="gmPlayerId" placeholder="Masalan: 5123456789" />
-      <div id="gmServerWrap" style="display:none">
-        <label class="field-label">Server / Zone ID</label>
-        <input type="text" class="input" id="gmServerId" placeholder="Masalan: 1234" />
+      <div style="background:rgba(124,58,237,0.06);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:12px">
+        <label class="field-label" style="margin-top:0">🆔 Player ID / Login</label>
+        <input type="text" class="input" id="gmPlayerId" placeholder="Masalan: 5123456789" autocomplete="off" onfocus="this.scrollIntoView({behavior:'smooth',block:'center'})" />
+        <div id="gmSavedChips" class="chips-row" style="margin-top:8px;margin-bottom:0;display:none"></div>
+        <div id="gmServerWrap" style="display:none">
+          <label class="field-label">🌐 Server / Zone ID</label>
+          <input type="text" class="input" id="gmServerId" placeholder="Masalan: 1234" autocomplete="off" />
+        </div>
+        <div id="gmNickBox" style="font-size:12.5px;font-weight:700;margin-top:8px;display:none"></div>
+        <button class="btn-secondary" id="gmValBtn" onclick="validatePlayer()">✅ Player ID ni tekshirish</button>
       </div>
-      <div id="gmNickBox" style="font-size:12.5px;font-weight:700;margin-top:8px;display:none"></div>
-      <button class="btn-secondary" id="gmValBtn" onclick="validatePlayer()">✅ Player ID ni tekshirish</button>
+      <div id="gmSkus"></div>
       <button class="btn-primary" id="gmBuyBtn" onclick="submitOrder()">💎 Sotib olish</button>
     </div>
   </div>
@@ -1164,6 +1327,7 @@
         <div class="game-card" style="animation-delay:${delay}ms" onclick='openGame("${(b.id || b.slug || b.name).replace(/"/g, "&quot;")}")'>
           <div class="game-thumb">
             ${thumb}
+            <button class="fav-btn" onclick='toggleFav(event, "${(b.slug || b.id || b.name).replace(/"/g, "&quot;")}")'>${favSlugs.includes(b.slug || b.id || b.name) ? "❤️" : "🤍"}</button>
             <div class="game-rating">★ 5</div>
           </div>
           <div class="game-name">${b.name || b.slug}</div>
@@ -1196,6 +1360,7 @@
       let list = catalogBrands.filter(b => {
         const name = (b.name || "").toLowerCase();
         if (q && !name.includes(q)) return false;
+        if (currentCat === "fav") return favSlugs.includes(b.slug || b.id || b.name);
         if (currentCat === "steam") return name.includes("steam") || name.includes("telegram");
         if (currentCat === "gift") return name.includes("card") || name.includes("gift") || name.includes("karta");
         if (currentCat === "topup") return !name.includes("card") && !name.includes("gift");
@@ -1410,6 +1575,7 @@
         document.getElementById("profBal").textContent = (u.balance_uzs || 0).toLocaleString("ru-RU") + " so'm";
         document.getElementById("profSpent").textContent = (u.total_spent_uzs || 0).toLocaleString("ru-RU") + " so'm";
         renderOrders(meData.orders || []);
+        if (meData.is_admin) { document.getElementById("admTopBtn").style.display = "inline-flex"; }
       } catch (e) {
         console.warn("me error:", e);
       }
@@ -1523,6 +1689,259 @@
       }
       renderHomePopular();
       renderAllGames();
+    }
+
+    // Favorites
+    let favSlugs = JSON.parse(localStorage.getItem("paydrop_favs") || "[]");
+    function toggleFav(e, slug) {
+      e.stopPropagation();
+      if (favSlugs.includes(slug)) favSlugs = favSlugs.filter(x => x !== slug);
+      else favSlugs.push(slug);
+      localStorage.setItem("paydrop_favs", JSON.stringify(favSlugs));
+      renderHomePopular();
+      renderAllGames();
+    }
+
+    // Admin Secret & Admin API helper
+    let adminSecret = localStorage.getItem("paydrop_adm_secret") || "";
+    async function admFetch(url, opts = {}) {
+      const headers = { ...(opts.headers || {}) };
+      if (adminSecret) headers["X-Admin-Secret"] = adminSecret;
+      return apiFetch(url, { ...opts, headers });
+    }
+    function openAdminTab() {
+      switchTab("admin");
+      loadAdminAll();
+    }
+    function unlockAdminModal() {
+      if (meData.is_admin || adminSecret) return openAdminTab();
+      const sec = prompt("Admin Secret kalitini kiriting:");
+      if (sec) {
+        adminSecret = sec.trim();
+        localStorage.setItem("paydrop_adm_secret", adminSecret);
+        openAdminTab();
+      }
+    }
+    function switchAdmTab(sec, btn) {
+      document.querySelectorAll(".adm-sec").forEach(x => x.classList.remove("active"));
+      document.getElementById("adm-sec-" + sec).classList.add("active");
+      document.querySelectorAll(".adm-tabs .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function copyRefLink() {
+      const uid = meData?.user?.tg_id || "";
+      const link = `https://t.me/share/url?url=https://t.me/?start=${uid}`;
+      navigator.clipboard?.writeText(String(uid));
+      showToast("📋 ID nusxalandi: " + uid);
+    }
+
+    async function loadAdminAll() {
+      try {
+        const st = await admFetch("/api/admin/stats");
+        const s = st.settings || {};
+        const d24 = st.stats?.["24h"] || {};
+        const dall = st.stats?.all || {};
+        document.getElementById("admStatsBox").innerHTML = `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px">
+            <div>👥 Userlar: <b>${dall.users_total || 0}</b></div>
+            <div>📦 Jami zakaz: <b>${dall.orders_count || 0}</b></div>
+            <div>💰 Sof foyda: <b>${(dall.profit_uzs || 0).toLocaleString()} so'm</b></div>
+            <div>⏱ 24s zakaz: <b>${d24.orders_count || 0}</b></div>
+          </div>
+        `;
+        document.getElementById("admUsdRate").value = s.usd_rate || "12166.50";
+        document.getElementById("admMarkup").value = s.markup_percent || "5";
+        document.getElementById("admRefPct").value = s.referral_percent || "2";
+        document.getElementById("admCashPct").value = s.cashback_percent || "1";
+        document.getElementById("admMaintMode").value = s.maintenance_mode || "0";
+        document.getElementById("admMaintText").value = s.maintenance_text || "";
+        document.getElementById("admCardNum").value = s.card_number || "";
+        document.getElementById("admCardHolder").value = s.card_holder || "";
+        document.getElementById("admWatchChats").value = s.userbot_watch_chats || "";
+        document.getElementById("admApiUrl").value = s.yupay_base_url || "https://api.yupay.uz";
+        document.getElementById("admUbState").textContent = st.userbot_connected ? "🟢 Ulangan" : "🔴 Ulanmagan";
+
+        const deps = await admFetch("/api/admin/deposits");
+        document.getElementById("admDepositsList").innerHTML = (deps.deposits || []).map(d => `
+          <div class="list-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <b>#${d.id} • ${(d.exact_amount_uzs || 0).toLocaleString()} so'm</b>
+              <span class="badge ${d.status === 'paid' ? 'b-ok' : (d.status === 'rejected' ? 'b-err' : 'b-wait')}">${d.status}</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin:4px 0">User: ${d.username ? '@'+d.username : d.tg_id}</div>
+            ${d.status === 'pending' ? `<div style="display:flex;gap:6px;margin-top:6px"><button class="mini-btn mini-ok" onclick="admDecideDep(${d.id},'approve')">✅ Tasdiqlash</button><button class="mini-btn mini-err" onclick="admDecideDep(${d.id},'reject')">❌ Rad etish</button></div>` : ''}
+          </div>
+        `).join("") || "<div class='list-card'>To'lovlar yo'q</div>";
+
+        const ords = await admFetch("/api/admin/orders");
+        document.getElementById("admOrdersList").innerHTML = (ords.orders || []).map(o => `
+          <div class="list-card">
+            <div style="display:flex;justify-content:space-between"><b>${o.title}</b><span class="badge b-wait">${o.status}</span></div>
+            <div style="font-size:11.5px;color:var(--muted)">${o.brand} • ${o.tg_id} • ${(o.price_uzs || 0).toLocaleString()} so'm</div>
+            ${['pending','sending','paid'].includes(o.status) ? `<div style="display:flex;gap:6px;margin-top:6px"><button class="mini-btn mini-ok" onclick="admDecideOrd('${o.merchant_order_id}','deliver')">✅ Yetkazildi</button><button class="mini-btn mini-err" onclick="admDecideOrd('${o.merchant_order_id}','refund')">↩️ Refund</button></div>` : ''}
+          </div>
+        `).join("") || "<div class='list-card'>Buyurtmalar yo'q</div>";
+
+        const adms = await admFetch("/api/admin/admins");
+        document.getElementById("admAdminsList").innerHTML = (adms.admins || []).map(a => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:12.5px">
+            <span>👑 ${a.tg_id} ${a.username ? '@'+a.username : ''}</span>
+            <button class="mini-btn mini-err" onclick="admDelAdmin(${a.tg_id})">🗑</button>
+          </div>
+        `).join("");
+
+        const prs = await admFetch("/api/admin/promocodes");
+        document.getElementById("admPromosList").innerHTML = (prs.promocodes || []).map(x => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12.5px">
+            <span>🎟 <b>${x.code}</b> (${x.bonus_uzs} so'm • ${x.used_count}/${x.max_uses})</span>
+            <button class="mini-btn mini-err" onclick="admDelPromo('${x.code}')">🗑</button>
+          </div>
+        `).join("");
+
+        const chs = await admFetch("/api/admin/channels");
+        document.getElementById("admChannelsList").innerHTML = (chs.channels || []).map(c => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12.5px">
+            <span>📢 ${c.title} (${c.chat_id})</span>
+            <button class="mini-btn mini-err" onclick="admDelChannel(${c.id})">🗑</button>
+          </div>
+        `).join("");
+      } catch (e) {
+        showToast("❌ Admin xato: " + e.message);
+      }
+    }
+
+    async function admSaveRates() {
+      await admFetch("/api/admin/settings", { method: "POST", body: JSON.stringify({
+        usd_rate: parseFloat(document.getElementById("admUsdRate").value),
+        markup_percent: parseFloat(document.getElementById("admMarkup").value),
+        referral_percent: parseFloat(document.getElementById("admRefPct").value),
+        cashback_percent: parseFloat(document.getElementById("admCashPct").value),
+        maintenance_mode: document.getElementById("admMaintMode").value,
+        maintenance_text: document.getElementById("admMaintText").value
+      })});
+      showToast("✅ Kurs va ustama saqlandi!");
+      loadCatalog();
+    }
+    async function admSaveCard() {
+      await admFetch("/api/admin/settings", { method: "POST", body: JSON.stringify({
+        card_number: document.getElementById("admCardNum").value,
+        card_holder: document.getElementById("admCardHolder").value,
+        userbot_watch_chats: document.getElementById("admWatchChats").value
+      })});
+      showToast("✅ Karta ma'lumotlari saqlandi!");
+    }
+    async function admDecideDep(id, action) {
+      await admFetch(`/api/admin/deposits/${id}/decision?action=${action}`, { method: "POST" });
+      showToast("✅ To'lov yangilandi!");
+      loadAdminAll();
+      loadMe();
+    }
+    async function admDecideOrd(oid, action) {
+      await admFetch(`/api/admin/orders/${oid}/decision?action=${action}`, { method: "POST" });
+      showToast("✅ Buyurtma yangilandi!");
+      loadAdminAll();
+    }
+    async function admUbSendCode() {
+      const phone = document.getElementById("admUbPhone").value.trim();
+      const res = await admFetch("/api/admin/userbot/send-code", { method: "POST", body: JSON.stringify({ phone }) });
+      showToast("📩 " + res.status);
+    }
+    async function admUbVerify() {
+      const code = document.getElementById("admUbCode").value.trim();
+      const password = document.getElementById("admUbPass").value.trim() || null;
+      const res = await admFetch("/api/admin/userbot/verify", { method: "POST", body: JSON.stringify({ code, password }) });
+      showToast("🤖 Holat: " + res.status);
+      loadAdminAll();
+    }
+    async function admUbDisc() {
+      await admFetch("/api/admin/userbot/disconnect", { method: "POST" });
+      showToast("🔌 Userbot uzildi");
+      loadAdminAll();
+    }
+    async function admSaveOverride(hide) {
+      const sku_id = document.getElementById("admOvSku").value.trim();
+      const pct = document.getElementById("admOvPct").value;
+      const fix = document.getElementById("admOvFix").value;
+      await admFetch("/api/admin/product-override", { method: "POST", body: JSON.stringify({
+        sku_id,
+        markup_percent: pct ? parseFloat(pct) : null,
+        fixed_uzs: fix ? parseInt(fix, 10) : null,
+        is_hidden: hide
+      })});
+      showToast("✅ Narx saqlandi!");
+      loadCatalog();
+    }
+    async function admRefreshCat() {
+      const r = await admFetch("/api/admin/catalog/refresh", { method: "POST" });
+      showToast(`🔄 Yangilandi: ${r.brands_count} o'yin`);
+      loadCatalog();
+    }
+    async function admAdjustBal() {
+      const identifier = document.getElementById("admBalUser").value.trim();
+      const delta_uzs = parseInt(document.getElementById("admBalDelta").value, 10);
+      await admFetch("/api/admin/users/balance", { method: "POST", body: JSON.stringify({ identifier, delta_uzs, reason: "miniapp_admin" }) });
+      showToast("✅ Balans yangilandi!");
+      admSearchUsers();
+    }
+    async function admSearchUsers() {
+      const q = document.getElementById("admBalUser").value.trim();
+      const res = await admFetch("/api/admin/users?q=" + encodeURIComponent(q));
+      document.getElementById("admUsersList").innerHTML = (res.users || []).map(u => `
+        <div class="list-card" style="display:flex;justify-content:space-between;align-items:center">
+          <div><b>${u.full_name || u.username || u.tg_id}</b><div style="font-size:11.5px;color:var(--muted)">ID: ${u.tg_id} • ${(u.balance_uzs || 0).toLocaleString()} so'm</div></div>
+          <button class="mini-btn ${u.is_banned ? 'mini-ok' : 'mini-err'}" onclick="admBan('${u.tg_id}', ${!u.is_banned})">${u.is_banned ? '✅ Ochish' : '🚫 Blok'}</button>
+        </div>
+      `).join("");
+    }
+    async function admBan(id, ban) {
+      await admFetch(`/api/admin/users/ban?identifier=${encodeURIComponent(id)}&ban=${ban}`, { method: "POST" });
+      showToast(ban ? "🚫 Bloklandi" : "✅ Blokdan chiqarildi");
+      admSearchUsers();
+    }
+    async function admAddAdmin() {
+      const tg_id = parseInt(document.getElementById("admNewId").value, 10);
+      const username = document.getElementById("admNewUser").value.trim();
+      await admFetch("/api/admin/admins", { method: "POST", body: JSON.stringify({ tg_id, username }) });
+      showToast("✅ Admin qo'shildi!");
+      loadAdminAll();
+    }
+    async function admDelAdmin(id) {
+      await admFetch("/api/admin/admins/" + id, { method: "DELETE" });
+      loadAdminAll();
+    }
+    async function admSaveApi() {
+      await admFetch("/api/admin/api-config", { method: "POST", body: JSON.stringify({
+        base_url: document.getElementById("admApiUrl").value.trim(),
+        api_key: document.getElementById("admApiKey").value.trim(),
+        enabled: true
+      })});
+      showToast("✅ API saqlandi!");
+    }
+    async function admCreatePromo() {
+      await admFetch("/api/admin/promocodes", { method: "POST", body: JSON.stringify({
+        code: document.getElementById("admPromoCode").value.trim(),
+        bonus_uzs: parseInt(document.getElementById("admPromoSum").value, 10) || 0,
+        max_uses: parseInt(document.getElementById("admPromoMax").value, 10) || 50
+      })});
+      showToast("✅ Promokod yaratildi!");
+      loadAdminAll();
+    }
+    async function admDelPromo(c) { await admFetch("/api/admin/promocodes/" + encodeURIComponent(c), { method: "DELETE" }); loadAdminAll(); }
+    async function admAddChannel() {
+      await admFetch("/api/admin/channels", { method: "POST", body: JSON.stringify({
+        chat_id: document.getElementById("admChId").value.trim(),
+        title: document.getElementById("admChTitle").value.trim(),
+        invite_link: document.getElementById("admChLink").value.trim()
+      })});
+      showToast("✅ Kanal qo'shildi!");
+      loadAdminAll();
+    }
+    async function admDelChannel(id) { await admFetch("/api/admin/channels/" + id, { method: "DELETE" }); loadAdminAll(); }
+    async function admSendBroadcast() {
+      const text = document.getElementById("admBcText").value.trim();
+      if (!text) return;
+      const r = await admFetch("/api/admin/broadcast", { method: "POST", body: JSON.stringify({ text }) });
+      showToast(`📣 Yuborildi: ${r.sent} ta`);
     }
 
     loadMe();
