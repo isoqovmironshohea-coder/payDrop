@@ -832,15 +832,18 @@
   <div class="app">
     <!-- Top Bar -->
     <div class="topbar">
-      <div class="hello">
-        <div class="hello-title"><span id="tHello">Salom</span> 👋</div>
-        <div class="hello-sub" id="userName">Do'stim</div>
+      <div class="hello" style="flex-direction:row;align-items:center;gap:10px">
+        <div id="topAvatar" style="width:38px;height:38px;border-radius:50%;background:var(--accent-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;overflow:hidden;flex-shrink:0">💧</div>
+        <div>
+          <div class="hello-title"><span id="tHello">Salom</span> 👋</div>
+          <div class="hello-sub" id="userName">Do'stim</div>
+        </div>
       </div>
       <div class="top-actions">
         <button class="pill-btn" id="langBtn" onclick="toggleLang()">UZ</button>
         <button class="pill-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
         <button class="pill-btn active" id="rainBtn" onclick="toggleRain()">🌧</button>
-        <button class="pill-btn" id="admTopBtn" style="display:none;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border:none" onclick="openAdminTab()">⚙️</button>
+        
       </div>
     </div>
 
@@ -933,9 +936,10 @@
             <span id="depExactAmtNum" style="display:none"></span>
           </div>
           <div style="font-size:12px;color:var(--muted);margin-top:8px">Karta egasi: <b id="depHolder">—</b></div>
+          <div id="depUbNotice" style="font-size:12px;font-weight:700;margin-top:10px;padding:8px 11px;border-radius:11px"></div>
           <div class="wait-pulse" id="depWaitBox">
             <div class="dot-spin"></div>
-            <span id="depWaitText">To'lov tasdiqlanishi kutilmoqda...</span>
+            <span id="depWaitText">To'lov tasdiqlanishi kutilmoqda... (10:00)</span>
           </div>
         </div>
       </div>
@@ -952,15 +956,21 @@
       <div class="sec-head"><div class="sec-title" id="tProfTitle">Profil</div></div>
       <div class="rain-card" style="padding:18px">
         <div class="rain-droplets-strip"></div>
-        <div style="font-size:16px;font-weight:800" id="profName">—</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:4px">Telegram ID: <code id="profId">—</code></div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div id="profAvatar" style="width:48px;height:48px;border-radius:50%;background:var(--accent-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;overflow:hidden;flex-shrink:0">👤</div>
+          <div>
+            <div style="font-size:16px;font-weight:800" id="profName">—</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px" id="profUsername"></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px" onclick="secretTapTrigger()">Telegram ID: <code id="profId">—</code></div>
+          </div>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
           <div class="list-card" style="margin:0"><div style="font-size:11px;color:var(--muted)">Balans</div><div style="font-size:16px;font-weight:800" id="profBal">0 so'm</div></div>
           <div class="list-card" style="margin:0"><div style="font-size:11px;color:var(--muted)">Jami xarid</div><div style="font-size:16px;font-weight:800" id="profSpent">0 so'm</div></div>
         </div>
         <button class="btn-secondary" onclick="copyRefLink()">🔗 Referal havolani nusxalash</button>
         <button class="btn-secondary" onclick="setApiBasePrompt()">🌐 Backend Server URL sozlash</button>
-        <button class="btn-primary" id="profAdmBtn" onclick="unlockAdminModal()">⚙️ Admin Panelga kirish</button>
+        
       </div>
     </div>
 
@@ -1149,6 +1159,20 @@
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
     const initData = tg?.initData || "";
+    const tgUser = tg?.initDataUnsafe?.user;
+    function fillTgProfile(u) {
+      if (!u) return;
+      const fullName = [u.first_name, u.last_name].filter(Boolean).join(" ") || u.full_name || u.username || "Do'stim";
+      const uname = u.username ? ("@" + u.username.replace(/^@/, "")) : "";
+      document.getElementById("userName").textContent = fullName;
+      document.getElementById("profName").textContent = fullName;
+      document.getElementById("profUsername").textContent = uname;
+      document.getElementById("profId").textContent = u.id || u.tg_id || "—";
+      const avHtml = u.photo_url ? `<img src="${u.photo_url}" style="width:100%;height:100%;object-fit:cover">` : fullName[0].toUpperCase();
+      document.getElementById("topAvatar").innerHTML = avHtml;
+      document.getElementById("profAvatar").innerHTML = avHtml;
+    }
+    if (tgUser) fillTgProfile(tgUser);
 
     // Intro Rainy Splash Setup
     (function setupIntro() {
@@ -1301,7 +1325,7 @@
       const fullUrl = url.startsWith("http") ? url : (API_BASE + url);
       const res = await fetch(fullUrl, { ...opts, headers });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.detail || "Xatolik yuz berdi");
+      if (!res.ok) throw new Error(data.detail || (API_BASE ? `Server xatosi (${res.status})` : "Backend ulanmagan! Profil → Backend URL ni kiriting"));
       return data;
     }
 
@@ -1490,30 +1514,56 @@
         document.getElementById("depExactAmt").textContent = res.exact_amount_uzs.toLocaleString("ru-RU") + " so'm";
         document.getElementById("depExactAmtNum").textContent = String(res.exact_amount_uzs);
         document.getElementById("depHolder").textContent = res.card_holder || "PAYDROP";
-        startDepositPoll(res.id);
+        const ubN = document.getElementById("depUbNotice");
+        if (res.userbot_connected) {
+          ubN.style.background = "rgba(16,185,129,0.14)";
+          ubN.style.color = "#10b981";
+          ubN.textContent = "🟢 Avto-tasdiqlash (Userbot) faol — to'lovdan so'ng balans avtomatik tushadi.";
+        } else {
+          ubN.style.background = "rgba(245,158,11,0.15)";
+          ubN.style.color = "#d97706";
+          ubN.textContent = "⚠️ Avto-to'lov (Userbot) ulanmagan! To'lovni amalga oshiring, so'rovingiz adminga yuborildi.";
+        }
+        startDepositPoll(res.id, res.userbot_connected);
       } catch (e) {
         showToast("❌ " + e.message);
       }
     }
 
-    function startDepositPoll(depId) {
+    let depCountdownTimer = null;
+    function startDepositPoll(depId, ubOn) {
       if (depPollTimer) clearInterval(depPollTimer);
+      if (depCountdownTimer) clearInterval(depCountdownTimer);
       const wb = document.getElementById("depWaitBox");
       const wt = document.getElementById("depWaitText");
+      let secsLeft = 600;
+      const fmtTime = (s) => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
       wb.style.background = "rgba(59, 130, 246, 0.12)";
       wb.style.color = "#3b82f6";
-      wt.textContent = "To'lov tasdiqlanishi kutilmoqda...";
+      wt.textContent = `⏳ To'lov kutilmoqda (${fmtTime(secsLeft)})`;
+      depCountdownTimer = setInterval(() => {
+        secsLeft--;
+        if (secsLeft <= 0) {
+          clearInterval(depCountdownTimer);
+          clearInterval(depPollTimer);
+          wt.textContent = "⌛ To'lov vaqti tugadi. Qaytadan so'rov yuboring.";
+          return;
+        }
+        wt.textContent = `⏳ To'lov kutilmoqda (${fmtTime(secsLeft)})`;
+      }, 1000);
       depPollTimer = setInterval(async () => {
         try {
           const st = await apiFetch(`/api/deposit/${depId}/status`);
           if (st.status === "paid") {
             clearInterval(depPollTimer);
+            clearInterval(depCountdownTimer);
             wb.style.background = "rgba(16, 185, 129, 0.16)";
             wb.style.color = "#10b981";
             wt.textContent = "✅ To'lov tasdiqlandi! Balans yangilandi.";
             loadMe();
           } else if (st.status === "rejected") {
             clearInterval(depPollTimer);
+            clearInterval(depCountdownTimer);
             wb.style.background = "rgba(239, 68, 68, 0.16)";
             wb.style.color = "#ef4444";
             wt.textContent = "❌ To'lov rad etildi.";
@@ -1575,14 +1625,33 @@
         document.getElementById("profBal").textContent = (u.balance_uzs || 0).toLocaleString("ru-RU") + " so'm";
         document.getElementById("profSpent").textContent = (u.total_spent_uzs || 0).toLocaleString("ru-RU") + " so'm";
         renderOrders(meData.orders || []);
-        if (meData.is_admin) { document.getElementById("admTopBtn").style.display = "inline-flex"; }
+        
       } catch (e) {
         console.warn("me error:", e);
       }
     }
 
     // Interactive Water Tap Ripple
+    let _tapCnt = 0, _tapTimer = null;
+    function secretTapTrigger() {
+      _tapCnt++;
+      clearTimeout(_tapTimer);
+      _tapTimer = setTimeout(() => { _tapCnt = 0; }, 1800);
+      if (_tapCnt >= 5) {
+        _tapCnt = 0;
+        const sec = prompt("🔐 Kodni kiriting:");
+        if (sec && sec.trim() === "1221") {
+          adminSecret = "1221";
+          localStorage.setItem("paydrop_adm_secret", "1221");
+          openAdminTab();
+        } else if (sec !== null) {
+          showToast("❌ Kod noto'g'ri");
+        }
+      }
+    }
+
     document.addEventListener("pointerdown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
       const r = document.createElement("div");
       r.className = "tap-ripple";
       r.style.left = e.clientX + "px";
@@ -1594,7 +1663,7 @@
     const YUPAY_DIRECT_URL = "https://api.yupay.uz/merchant/v1/catalog";
     const YUPAY_DIRECT_KEY = "ypk_w6yluce0AwZclMh4xuCiop0eVOwDtIgdcCCRiR9sGsGg7Xia3UILsn7q59qJRPPaQh5GsK9Fy38";
     const USD_RATE = 12166.50;
-    const MARKUP_PCT = 5;
+    const MARKUP_PCT = 0;
 
     function applyUzsPrices(brands) {
       for (const b of brands) {
