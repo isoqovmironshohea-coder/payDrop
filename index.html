@@ -1703,55 +1703,246 @@ html, body, html.light-theme, body.light-theme {
 }
 
 /* Order Modal — Clean Rarity Tiers */
-#orderModal .modal-sheet {
-  background: #eaf3ef !important;
-  color: var(--pd-ink) !important;
-  border-radius: 28px 28px 0 0 !important;
-  border: 0 !important;
+#orderModal {
+  padding: 12px !important;
+  align-items: center !important;
 }
-#orderModal #modalTitle { font-size: 22px !important; font-weight: 900 !important; color: var(--pd-ink) !important; }
+#orderModal .modal-sheet {
+  width: min(500px, 100%) !important;
+  max-height: 90dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: var(--pd-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: 26px !important;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom)) !important;
+  box-shadow: 0 24px 60px rgba(11, 67, 43, 0.18) !important;
+  overflow: hidden !important;
+}
+#orderModal #modalTitle {
+  font-size: 20px !important;
+  font-weight: 900 !important;
+  color: var(--pd-ink) !important;
+  line-height: 1.2 !important;
+}
+#orderModal .sku-search-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  margin: 10px 0 8px !important;
+  flex-shrink: 0 !important;
+}
+#orderModal .sku-search-icon {
+  position: absolute !important;
+  left: 12px !important;
+  font-size: 14px !important;
+  opacity: 0.72 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+#orderModal .sku-search-input {
+  width: 100% !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 9px 68px 9px 36px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(11, 67, 43, 0.16) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: var(--pd-ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  outline: none !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+#orderModal .sku-search-input:focus {
+  border-color: #0b432b !important;
+  box-shadow: 0 0 0 3px rgba(11, 67, 43, 0.12) !important;
+}
+#orderModal .sku-count-hint {
+  position: absolute !important;
+  right: 10px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  color: #0b432b !important;
+  background: rgba(11, 67, 43, 0.09) !important;
+  padding: 3px 8px !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+}
+.pd-icon-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: inherit !important;
+  display: block !important;
+}
+.game-icon, .feat-icon { overflow: hidden !important; }
+#orderModal .sku-card.sku-oos { border-color: rgba(245, 158, 11, 0.35) !important; }
+#orderModal .sku-oos-pill {
+  position: absolute !important;
+  top: 7px !important;
+  right: 12px !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  color: #b45309 !important;
+  background: rgba(254, 243, 199, 0.95) !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+}
+#orderModal .sku-empty {
+  text-align: center !important;
+  padding: 28px 12px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #64748b !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-radius: 14px !important;
+  border: 1px dashed rgba(11, 67, 43, 0.22) !important;
+}
 #orderModal .sku-grid {
   display: flex !important;
   flex-direction: column !important;
-  gap: 9px !important;
-  max-height: 46vh !important;
+  gap: 10px !important;
+  flex: 1 1 auto !important;
+  min-height: 180px !important;
+  max-height: 54dvh !important;
   overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  padding: 2px 4px 6px 2px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(11, 67, 43, 0.28) transparent !important;
+}
+#orderModal .sku-grid::-webkit-scrollbar { width: 5px; }
+#orderModal .sku-grid::-webkit-scrollbar-track { background: transparent; }
+#orderModal .sku-grid::-webkit-scrollbar-thumb {
+  background: rgba(11, 67, 43, 0.26);
+  border-radius: 999px;
 }
 #orderModal .sku-card {
   position: relative !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  min-height: 68px !important;
   background: #ffffff !important;
   color: var(--pd-ink) !important;
-  border: 2px solid transparent !important;
+  border: 2px solid rgba(11, 67, 43, 0.08) !important;
   border-radius: 16px !important;
-  padding: 20px 15px 15px !important;
+  padding: 28px 14px 16px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
+  gap: 12px !important;
   box-shadow: 0 4px 12px rgba(11, 67, 43, 0.05) !important;
   overflow: hidden !important;
+  cursor: pointer !important;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
 }
+#orderModal .sku-card:active { transform: scale(0.985) !important; }
 #orderModal .sku-card::before {
-  content: "Oddiy"; position: absolute; top: 6px; left: 15px;
-  font-size: 10px; font-weight: 800; color: #64748b;
+  content: "Oddiy";
+  position: absolute !important;
+  top: 8px !important;
+  left: 14px !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  letter-spacing: 0.02em !important;
+  font-weight: 800 !important;
+  color: #64748b !important;
+  pointer-events: none !important;
 }
 #orderModal .sku-card::after {
-  content: ""; position: absolute; bottom: 0; left: 15px; right: 15px; height: 5px; border-radius: 999px;
-  background: linear-gradient(90deg, #64748b 0%, #64748b 22%, #eef2f6 22%, #eef2f6 100%);
+  content: "";
+  position: absolute !important;
+  bottom: 5px !important;
+  left: 14px !important;
+  right: 14px !important;
+  height: 4px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #64748b 0%, #64748b 22%, #e8eef3 22%, #e8eef3 100%) !important;
+  pointer-events: none !important;
 }
-#orderModal .sku-card:nth-child(2)::before { content: "Yaxshi"; color: #16a34a; }
-#orderModal .sku-card:nth-child(2)::after { background: linear-gradient(90deg, #16a34a 0%, #16a34a 38%, #eef2f6 38%, #eef2f6 100%); }
-#orderModal .sku-card:nth-child(3)::before { content: "Nodir"; color: #2563eb; }
-#orderModal .sku-card:nth-child(3)::after { background: linear-gradient(90deg, #2563eb 0%, #2563eb 56%, #eef2f6 56%, #eef2f6 100%); }
-#orderModal .sku-card:nth-child(4)::before { content: "Epik"; color: #7c3aed; }
-#orderModal .sku-card:nth-child(4)::after { background: linear-gradient(90deg, #7c3aed 0%, #7c3aed 74%, #eef2f6 74%, #eef2f6 100%); }
-#orderModal .sku-card:nth-child(n+5)::before { content: "Afsonaviy"; color: #f59e0b; }
-#orderModal .sku-card:nth-child(n+5)::after { background: linear-gradient(90deg, #f59e0b 0%, #f59e0b 94%, #eef2f6 94%, #eef2f6 100%); }
+#orderModal .sku-card:nth-child(2)::before { content: "Yaxshi"; color: #15803d !important; }
+#orderModal .sku-card:nth-child(2)::after { background: linear-gradient(90deg, #16a34a 0%, #16a34a 38%, #e8eef3 38%, #e8eef3 100%) !important; }
+#orderModal .sku-card:nth-child(3)::before { content: "Nodir"; color: #1d4ed8 !important; }
+#orderModal .sku-card:nth-child(3)::after { background: linear-gradient(90deg, #2563eb 0%, #2563eb 56%, #e8eef3 56%, #e8eef3 100%) !important; }
+#orderModal .sku-card:nth-child(4)::before { content: "Epik"; color: #6d28d9 !important; }
+#orderModal .sku-card:nth-child(4)::after { background: linear-gradient(90deg, #7c3aed 0%, #7c3aed 74%, #e8eef3 74%, #e8eef3 100%) !important; }
+#orderModal .sku-card:nth-child(n+5)::before { content: "Afsonaviy"; color: #b45309 !important; }
+#orderModal .sku-card:nth-child(n+5)::after { background: linear-gradient(90deg, #f59e0b 0%, #f59e0b 94%, #e8eef3 94%, #e8eef3 100%) !important; }
 #orderModal .sku-card.selected {
-  border: 2px solid #0b432b !important;
-  box-shadow: 0 10px 24px rgba(11, 67, 43, 0.14) !important;
+  border-color: #0b432b !important;
+  background: #f4fbf7 !important;
+  box-shadow: 0 10px 22px rgba(11, 67, 43, 0.14) !important;
 }
-#orderModal .sku-card > div:last-child { color: #0b432b !important; font-weight: 900 !important; }
-#orderModal .usd-sub { color: #64748b !important; }
+#orderModal .sku-card > div:first-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  color: var(--pd-ink) !important;
+  word-break: break-word !important;
+}
+#orderModal .sku-card > div:last-child {
+  flex: 0 0 auto !important;
+  text-align: right !important;
+  color: #0b432b !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  font-weight: 900 !important;
+  margin-top: 0 !important;
+  white-space: nowrap !important;
+}
+#orderModal .sku-card .usd-sub {
+  display: block !important;
+  margin-left: 0 !important;
+  margin-top: 2px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+}
+#orderModal #buyConfirmBtn, #orderModal .btn-primary {
+  flex-shrink: 0 !important;
+  min-height: 50px !important;
+  border-radius: 16px !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  margin-top: 12px !important;
+}
+
+/* Mobile-first responsive adjustments for Telegram Mini App */
+@media (max-width: 600px) {
+  #orderModal {
+    padding: 0 !important;
+    align-items: flex-end !important;
+  }
+  #orderModal .modal-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92dvh !important;
+    border-radius: 24px 24px 0 0 !important;
+    padding: 16px 12px calc(14px + env(safe-area-inset-bottom)) !important;
+  }
+  #orderModal #modalTitle { font-size: 18px !important; }
+  #orderModal input, #orderModal select {
+    font-size: 16px !important;
+    min-height: 44px !important;
+  }
+  #orderModal .sku-grid { max-height: 58dvh !important; }
+  #orderModal .sku-card {
+    padding: 26px 12px 15px !important;
+    min-height: 66px !important;
+    gap: 8px !important;
+  }
+  #orderModal .sku-card > div:first-child { font-size: 13.5px !important; }
+  #orderModal .sku-card > div:last-child { font-size: 13.5px !important; }
+  .featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  #catalogGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .game-card { padding: 11px !important; }
+  .game-price { font-size: 11.5px !important; padding: 6px 8px !important; }
+}
 
 /* Receipt Modal — Forest Green Paper Receipt */
 #receiptModal {
@@ -2195,6 +2386,7 @@ html, body, html.light-theme, body.light-theme {
       <div class="scan-line"></div>
       <span id="scanText"></span>
     </div>
+    <div class="sku-search-wrap"><span class="sku-search-icon">🔍</span><input type="text" class="input sku-search-input" id="skuSearchInput" placeholder="Paket qidirish (660, Prime, Elite...)" autocomplete="off"><span class="sku-count-hint" id="skuCountHint"></span></div>
     <div class="sku-grid" id="skuGrid"></div>
     <button class="btn-main" id="confirmBuyBtn"></button>
   </div>
@@ -2510,7 +2702,7 @@ html, body, html.light-theme, body.light-theme {
     const key = String(name || '').trim().toLowerCase();
     const rows = VERIFIED_SKUS[key] || ALL_ZIP_TARIFFS[key];
     if (!rows || !rows.length) return null;
-    const m = 1 + (Number(markupPct) || 5) / 100;
+    const m = 1 + ((markupPct == null || Number.isNaN(Number(markupPct))) ? 0 : Number(markupPct)) / 100;
     const r = Number(rate) || 12900;
     return rows.map((row, idx) => {
       const label = row[0], usd = Number(row[1]), outOfStock = !!row[2];
@@ -2520,7 +2712,7 @@ html, body, html.light-theme, body.light-theme {
   }
   function buildMergedCatalog(baseList) {
     const rate = fxRates.USD_UZS || 12900;
-    const markupPct = 5;
+    const markupPct = 0;
     const byName = new Map();
     const out = [];
     for (const item of baseList) {
@@ -2573,7 +2765,7 @@ html, body, html.light-theme, body.light-theme {
       theme: 'dark',
       savedIds: [{ game: 'PUBG Mobile', id: '5123456789' }, { game: 'Mobile Legends', id: '88219044' }],
       balance: 45000,
-      markupPercent: 5,
+      markupPercent: 0,
       cardNumber: '8600 0000 0000 0000',
       cardHolder: 'PAYDROP',
       catalog: buildMergedCatalog(DEFAULT_CATALOG),
@@ -3017,7 +3209,7 @@ html, body, html.light-theme, body.light-theme {
       return `
       <div class="game-card" data-id="${item.id}" style="animation-delay:${Math.min(i, 12) * 32}ms">
         ${regBadge}
-        <div class="game-icon" style="background:${item.color || 'linear-gradient(135deg,#0ea5e9,#2563eb)'}">${item.icon || '🎮'}</div>
+        <div class="game-icon" style="background:${item.color || 'linear-gradient(135deg,#0ea5e9,#2563eb)'}">${item.iconUrl ? `<img class="pd-icon-img" src="${item.iconUrl}" alt="" loading="lazy" onerror="this.remove()">` : (item.icon || '🎮')}</div>
         <div class="game-name">${item.name}</div>
         <div class="game-desc">${item.desc || 'YuPay · Avtomatik'}</div>
         <div class="game-price">${priceLabel}</div>
@@ -3114,6 +3306,7 @@ html, body, html.light-theme, body.light-theme {
     selectedItem = state.catalog.find(x => x.id === card.dataset.id);
     if (!selectedItem) return;
     selectedSku = selectedItem.skus[0];
+    const _sq1 = document.getElementById('skuSearchInput'); if (_sq1) _sq1.value = ''; if (typeof applyPlayerPlaceholder === 'function') applyPlayerPlaceholder(selectedItem);
     document.getElementById('modalTitle').textContent = `${selectedItem.icon} ${selectedItem.name}`;
     document.getElementById('modalDesc').textContent = selectedItem.desc;
     document.getElementById('playerIdInput').value = '';
@@ -3121,13 +3314,63 @@ html, body, html.light-theme, body.light-theme {
     renderSkus();
     document.getElementById('orderModal').classList.add('open');
   });
+  function apiBaseUzs(s) {
+    const rate = Number(fxRates.USD_UZS) || 12900;
+    const m = (Number(state.markupPercent) || 0) / 100;
+    const addUzs = Number(state.fixedAddUzs) || 0;
+    if (s && s.priceUsd != null && Number(s.priceUsd) > 0) {
+      return Math.max(0, Math.ceil((Number(s.priceUsd) * (1 + m) * rate) / 100) * 100 + addUzs);
+    }
+    return s?.priceUzs ?? calcPrice(s?.price || 0);
+  }
+  function fmtApiPrice(s, uzsVal) {
+    const lang = (state && state.lang) || 'uz';
+    const rate = Number(fxRates.USD_UZS) || 12900;
+    if (lang === 'en') {
+      const usd = (s && s.priceUsd != null) ? Number(s.priceUsd) * (1 + (Number(state.markupPercent) || 0) / 100) : (uzsVal / rate);
+      return '$' + usd.toFixed(2);
+    }
+    if (lang === 'ru') {
+      const rubRate = Number(fxRates.RUB) || 92;
+      const rub = Math.round((uzsVal / rate) * rubRate);
+      return rub.toLocaleString('ru-RU') + ' ₽';
+    }
+    return fmt(uzsVal);
+  }
+  function applyPlayerPlaceholder(item) {
+    const inp = document.getElementById('playerIdInput');
+    if (!inp || !item) return;
+    const nm = String(item.name || '').toLowerCase();
+    const isTg = nm.includes('telegram') || nm.includes('stars') || item.cat === 'telegram';
+    inp.placeholder = isTg ? '@username kiriting (masalan: @ali)' : (typeof I18N !== 'undefined' && I18N[state.lang] ? I18N[state.lang].playerPh : "O'yinchi ID raqami");
+  }
   function renderSkus() {
-    document.getElementById('skuGrid').innerHTML = selectedItem.skus.map(s => `
-      <div class="sku-card ${selectedSku?.id === s.id ? 'selected' : ''}" data-sku="${s.id}" style="${s.outOfStock ? 'opacity:0.55' : ''}">
+    const grid = document.getElementById('skuGrid');
+    const qInput = document.getElementById('skuSearchInput');
+    const countEl = document.getElementById('skuCountHint');
+    const allSkus = selectedItem && Array.isArray(selectedItem.skus) ? selectedItem.skus : [];
+    const q = qInput ? qInput.value.trim().toLowerCase() : '';
+    const filtered = q
+      ? allSkus.filter(s => String(s.label || '').toLowerCase().includes(q) || String(s.priceUsd || '').includes(q))
+      : allSkus;
+    if (countEl) countEl.textContent = q ? `${filtered.length}/${allSkus.length}` : `${allSkus.length} ta`;
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="sku-empty">«${q}» bo'yicha paket topilmadi</div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(s => {
+      const exactUzs = apiBaseUzs(s);
+      return `
+      <div class="sku-card ${selectedSku?.id === s.id ? 'selected' : ''} ${s.outOfStock ? 'sku-oos' : ''}" data-sku="${s.id}">
+        ${s.outOfStock ? '<span class="sku-oos-pill">Tugagan</span>' : ''}
         <div style="font-size:13px;font-weight:700">${s.label}</div>
-        <div style="font-size:12px;color:#7dd3fc;margin-top:3px">${fmt(s.priceUzs ?? calcPrice(s.price))}${s.priceUsd ? `<span class="usd-sub">(~$${Number(s.priceUsd).toFixed(2)})</span>` : ''}</div>
-      </div>
-    `).join('');
+        <div style="font-size:12px;color:#7dd3fc;margin-top:3px">${fmtApiPrice(s, exactUzs)}${s.priceUsd ? `<span class="usd-sub">($${Number(s.priceUsd).toFixed(2)} · API)</span>` : ''}</div>
+      </div>`;
+    }).join('');
+  }
+  const _skuSearchEl = document.getElementById('skuSearchInput');
+  if (_skuSearchEl) {
+    _skuSearchEl.addEventListener('input', () => renderSkus());
   }
   document.getElementById('skuGrid').addEventListener('click', (e) => {
     const c = e.target.closest('.sku-card');
@@ -3181,7 +3424,7 @@ html, body, html.light-theme, body.light-theme {
       return `
       <div class="feat-card" data-feat-id="${item.id}" style="animation-delay:${idx * 55}ms">
         <span class="feat-rank">#${idx + 1}</span>
-        <div class="feat-icon" style="background:${item.color || 'linear-gradient(135deg,#0ea5e9,#2563eb)'}">${item.icon || '🎮'}</div>
+        <div class="feat-icon" style="background:${item.color || 'linear-gradient(135deg,#0ea5e9,#2563eb)'}">${item.iconUrl ? `<img class="pd-icon-img" src="${item.iconUrl}" alt="" loading="lazy" onerror="this.remove()">` : (item.icon || '🎮')}</div>
         <div class="feat-name">${item.name}</div>
         <div class="feat-price">${pr}</div>
       </div>`;
@@ -3197,6 +3440,7 @@ html, body, html.light-theme, body.light-theme {
     if (typeof spawnBurst === 'function') spawnBurst(e.clientX, e.clientY, 14);
     selectedItem = item;
     selectedSku = item.skus && item.skus[0] ? item.skus[0] : null;
+    const _sq2 = document.getElementById('skuSearchInput'); if (_sq2) _sq2.value = ''; if (typeof applyPlayerPlaceholder === 'function') applyPlayerPlaceholder(selectedItem);
     document.getElementById('modalTitle').textContent = `${item.icon || '🎮'} ${item.name}`;
     document.getElementById('playerIdInput').value = '';
     document.getElementById('scanBox').classList.remove('show');
@@ -3343,7 +3587,7 @@ html, body, html.light-theme, body.light-theme {
     try {
       const okId = await verifyPlayerId(pid);
       if (!okId) { showToast("❌ Player ID topilmadi yoki noto'g'ri!"); return; }
-      const finalPrice = selectedSku.priceUzs ?? calcPrice(selectedSku.price);
+      const finalPrice = (typeof apiBaseUzs === 'function') ? apiBaseUzs(selectedSku) : (selectedSku.priceUzs ?? calcPrice(selectedSku.price));
       const now = new Date();
       const dateStr = `${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
 
@@ -3701,8 +3945,10 @@ html, body, html.light-theme, body.light-theme {
             priceUsd: priceUsd,
           };
         }).sort((a, z) => (a.priceUzs || 0) - (z.priceUzs || 0));
+        const iconUrl = (p.icon_url || b.icon_url || b.logo_url || b.logo || b.image_url || b.image || b.thumbnail || b.cover || b.avatar || b.photo || (typeof b.icon === 'string' && /^https?:\/\//i.test(b.icon) ? b.icon : '') || '');
         const minSku = skus[0];
         items.push({
+          iconUrl,
           id: String(p.id || b.id || p.slug || brandName + '_' + idx),
           name: p.name && p.name !== brandName ? `${brandName} — ${p.name}` : brandName,
           cat: guessCategory(brandName + ' ' + (p.name || '')),
@@ -3770,7 +4016,7 @@ html, body, html.light-theme, body.light-theme {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
       if (data.usd_rate) fxRates.USD_UZS = Number(data.usd_rate);
-      if (data.markup_percent != null) state.markupPercent = Number(data.markup_percent);
+      if (data.markup_percent != null) state.markupPercent = Number(data.markup_percent); if (data.fixed_add_uzs != null) state.fixedAddUzs = Number(data.fixed_add_uzs);
       const hint = document.getElementById('apiConnHint');
       if (Array.isArray(data.brands) && data.brands.length) {
         const mapped = mapYupayBrandsToCatalog(data.brands, fxRates.USD_UZS, state.markupPercent);
@@ -3856,7 +4102,7 @@ document.getElementById('fxRefreshBtn')?.addEventListener('click', async () => {
       pushClientLog('GET', '/api/health', r.status, ms);
       if (!r.ok || !data.ok) throw new Error('HTTP ' + r.status);
       if (data.usd_rate) fxRates.USD_UZS = Number(data.usd_rate);
-      if (data.markup_percent != null) state.markupPercent = Number(data.markup_percent);
+      if (data.markup_percent != null) state.markupPercent = Number(data.markup_percent); if (data.fixed_add_uzs != null) state.fixedAddUzs = Number(data.fixed_add_uzs);
       if (data.top6_mode) state.top6Mode = data.top6_mode;
       if (Array.isArray(data.top6_manual) && data.top6_manual.length) state.top6Manual = data.top6_manual;
       saveState(); renderFeatured(); renderFx();
