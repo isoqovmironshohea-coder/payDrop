@@ -1053,7 +1053,7 @@
   }
 
   /* ===== TOP 20 PODIUM & TABLES ===== */
-  .bottom-nav { grid-template-columns: repeat(5, 1fr); }
+  .bottom-nav { grid-template-columns: repeat(4, 1fr); }
   .podium-grid {
     display: grid;
     grid-template-columns: 1fr 1.12fr 1fr;
@@ -2179,11 +2179,13 @@ html, body, html.light-theme, body.light-theme {
         <button class="preset-btn" data-amt="100000">100k</button>
       </div>
       <input class="input" type="number" id="depositInput" value="25000" min="1000">
+      <div id="payStatusBanner" class="muted" style="font-size:12px;margin:8px 0 10px;padding:9px 11px;border-radius:11px;border:1px solid var(--border);background:rgba(15,23,42,.35)">⏳ To'lov tizimi holati tekshirilmoqda...</div>
       <button class="btn-main" id="createDepBtn"></button>
       <div id="depositResult" style="display:none;margin-top:12px">
-        <div class="code-box" id="depCardInfo"></div>
+        <div class="code-box" id="depCardInfo" style="white-space:pre-line"></div>
+        <div id="depLiveStatus" class="muted" style="font-size:12px;margin:8px 0;text-align:center">⏳ Bank xabari kutilmoqda (jonli)...</div>
         <button class="btn-sec" id="copyCardBtn"></button>
-        <button class="btn-main btn-green" id="simulatePayBtn" style="margin-top:8px"></button>
+        <button class="btn-sec" id="copyExactAmtBtn" style="margin-top:6px">📋 Aniq summani nusxalash</button>
       </div>
     </div>
 
@@ -2194,21 +2196,6 @@ html, body, html.light-theme, body.light-theme {
         <button class="btn-sec" id="applyPromoBtn" style="width:120px;flex-shrink:0"></button>
       </div>
       <p class="muted" id="tPromoHint" style="margin:8px 0 0"></p>
-    </div>
-  </section>
-
-  <!-- ===== TAB: TOP 20 DONATORS ===== -->
-  <section class="view" id="view-top">
-    <div class="panel">
-      <h2 id="tTopTitle">🏆 Top 20 donatorlar</h2>
-      <div class="chips" id="topPeriodChips" style="margin-bottom:4px">
-        <button class="chip active" data-period="day" id="tTopDay">Kunlik</button>
-        <button class="chip" data-period="week" id="tTopWeek">Haftalik</button>
-        <button class="chip" data-period="month" id="tTopMonth">Oylik</button>
-        <button class="chip" data-period="year" id="tTopYear">Yillik</button>
-      </div>
-      <div class="podium-grid" id="topPodium"></div>
-      <div id="topList"></div>
     </div>
   </section>
 
@@ -2365,7 +2352,6 @@ html, body, html.light-theme, body.light-theme {
 <nav class="bottom-nav">
   <button class="nav-btn active" data-tab="shop"><span class="ico">🛍</span><span id="navShop"></span></button>
   <button class="nav-btn" data-tab="balance"><span class="ico">💳</span><span id="navBalance"></span></button>
-  <button class="nav-btn" data-tab="top"><span class="ico">🏆</span><span id="navTop">Top 20</span></button>
   <button class="nav-btn" data-tab="orders"><span class="ico">📦</span><span id="navOrders"></span></button>
   <button class="nav-btn" data-tab="cabinet"><span class="ico">👤</span><span id="navCabinet"></span></button>
 </nav>
@@ -2471,7 +2457,7 @@ html, body, html.light-theme, body.light-theme {
       linksTitle: "📢 Rasmiy havolalar",
       supportBtn: "🆘 Support",
       adBtn: "📢 Reklama",
-      navShop: "Do'kon", navTop: "Top 20", navBalance: "Balans", navOrders: "Tarix", navCabinet: "Kabinet",
+      navShop: "Do'kon", navBalance: "Balans", navOrders: "Tarix", navCabinet: "Kabinet",
       cabStats: "📊 Kabinet statistikasi", cabBal: "Balans", cabOrd: "Buyurtmalar", cabSpent: "Sarflangan", cabCb: "Keshbek (1%)",
       themeTitle: "🌓 Interfeys ko'rinishi", themeDark: "🌙 Qora rejim", themeLight: "☀️ Oq rejim",
       refTitle: "👥 Do'stlarni taklif qilish", refSub: "Har bir xariddan 2% bonus oling.", copyRef: "Havolani nusxalash",
@@ -2535,7 +2521,7 @@ html, body, html.light-theme, body.light-theme {
       linksTitle: "📢 Официальные ссылки",
       supportBtn: "🆘 Поддержка",
       adBtn: "📢 Реклама",
-      navShop: "Магазин", navTop: "Топ 20", navBalance: "Баланс", navOrders: "История", navCabinet: "Кабинет",
+      navShop: "Магазин", navBalance: "Баланс", navOrders: "История", navCabinet: "Кабинет",
       cabStats: "📊 Статистика кабинета", cabBal: "Баланс", cabOrd: "Заказы", cabSpent: "Потрачено", cabCb: "Кэшбэк (1%)",
       themeTitle: "🌓 Тема интерфейса", themeDark: "🌙 Тёмная тема", themeLight: "☀️ Светлая тема",
       refTitle: "👥 Пригласить друзей", refSub: "Получайте 2% бонус с каждой покупки.", copyRef: "Скопировать ссылку",
@@ -2599,7 +2585,7 @@ html, body, html.light-theme, body.light-theme {
       linksTitle: "📢 Official Links",
       supportBtn: "🆘 Support",
       adBtn: "📢 Ads",
-      navShop: "Shop", navTop: "Top 20", navBalance: "Balance", navOrders: "Orders", navCabinet: "Cabinet",
+      navShop: "Shop", navBalance: "Balance", navOrders: "Orders", navCabinet: "Cabinet",
       cabStats: "📊 Cabinet Overview", cabBal: "Balance", cabOrd: "Orders", cabSpent: "Total Spent", cabCb: "Cashback (1%)",
       themeTitle: "🌓 Interface Theme", themeDark: "🌙 Dark Mode", themeLight: "☀️ Light Mode",
       refTitle: "👥 Referral Program", refSub: "Earn 2% bonus on every friend purchase.", copyRef: "Copy referral link",
@@ -2758,28 +2744,38 @@ html, body, html.light-theme, body.light-theme {
   const loadState = () => {
     try {
       const s = JSON.parse(localStorage.getItem('paydrop_v2_state') || 'null');
-      if (s && typeof s.balance === 'number' && Array.isArray(s.catalog)) return s;
+      if (s && typeof s.balance === 'number' && Array.isArray(s.catalog)) {
+        if (!localStorage.getItem('paydrop_clean_v6_done')) {
+          s.orders = Array.isArray(s.orders)
+            ? s.orders.filter(o => o && o.id && !String(o.id).startsWith('pd_demo_') && !String(o.id).startsWith('DEMO-'))
+            : [];
+          s.savedIds = Array.isArray(s.savedIds)
+            ? s.savedIds.filter(x => !(x && (x.id === '5123456789' || x.id === '88219044')))
+            : [];
+          delete s.partners;
+          if (!localStorage.getItem('paydrop_api_base') && s.orders.length === 0) {
+            s.balance = 0;
+          }
+          localStorage.setItem('paydrop_clean_v6_done', '1');
+          localStorage.setItem('paydrop_v2_state', JSON.stringify(s));
+        }
+        return s;
+      }
     } catch (e) {}
+    localStorage.setItem('paydrop_clean_v6_done', '1');
     return {
       lang: 'uz',
       theme: 'dark',
-      savedIds: [{ game: 'PUBG Mobile', id: '5123456789' }, { game: 'Mobile Legends', id: '88219044' }],
-      balance: 45000,
+      savedIds: [],
+      balance: 0,
       markupPercent: 0,
-      cardNumber: '8600 0000 0000 0000',
-      cardHolder: 'PAYDROP',
+      cardNumber: '',
+      cardHolder: '',
       catalog: buildMergedCatalog(DEFAULT_CATALOG),
-      promos: { PAYDROP: 5000 },
+      promos: {},
       usedPromos: [],
-      orders: [
-        { id: 'pd_demo_101', title: 'PUBG Mobile — 60 UC', price: 14500, status: 'delivered', time: '12:14' },
-        { id: 'pd_demo_102', title: 'Telegram Stars — 100 ⭐', price: 24000, status: 'delivered', time: '21:40' },
-      ],
+      orders: [],
       apiKey: '',
-      partners: [
-        { id: 1, name: '@fast_uc_bot', key: 'PayDrop-a9f3...c102', profit: 420000, status: 'active' },
-        { id: 2, name: '@uzdonate_shop', key: 'PayDrop-7d2e...88ab', profit: 185000, status: 'warned' },
-      ],
     };
   };
   const saveState = () => {
@@ -3079,7 +3075,6 @@ html, body, html.light-theme, body.light-theme {
     document.getElementById('tAdBtn').textContent = t.adBtn;
     document.getElementById('navShop').textContent = t.navShop;
     document.getElementById('navBalance').textContent = t.navBalance;
-    document.getElementById('navTop').textContent = t.navTop || 'Top 20';
     document.getElementById('navOrders').textContent = t.navOrders;
     document.getElementById('navCabinet').textContent = t.navCabinet;
     document.getElementById('tCabStatsTitle').textContent = t.cabStats;
@@ -3100,7 +3095,6 @@ html, body, html.light-theme, body.light-theme {
     document.getElementById('tBalSub').textContent = t.balSub;
     document.getElementById('createDepBtn').textContent = t.depBtn;
     document.getElementById('copyCardBtn').textContent = t.copyCard;
-    document.getElementById('simulatePayBtn').textContent = t.simPay;
     document.getElementById('tPromoTitle').textContent = t.promoTitle;
     document.getElementById('promoInput').placeholder = t.promoPh;
     document.getElementById('applyPromoBtn').textContent = t.apply;
@@ -3136,7 +3130,6 @@ html, body, html.light-theme, body.light-theme {
     saveState();
     applyLang();
   renderCabinet();
-  renderTop20();
   renderFx();
     showToast(`🌐 ${btn.dataset.lang.toUpperCase()}`);
   });
@@ -3209,7 +3202,7 @@ html, body, html.light-theme, body.light-theme {
       return `
       <div class="game-card" data-id="${item.id}" style="animation-delay:${Math.min(i, 12) * 32}ms">
         ${regBadge}
-        <div class="game-icon" style="background:${item.color || 'linear-gradient(135deg,#0ea5e9,#2563eb)'}">${item.iconUrl ? `<img class="pd-icon-img" src="${item.iconUrl}" alt="" loading="lazy" onerror="this.remove()">` : (item.icon || '🎮')}</div>
+        <div class="game-icon" style="background:${item.color || 'linear-gradient(135deg,#0ea5e9,#2563eb)'}">${item.iconUrl ? `<img class="pd-icon-img" src="${item.iconUrl}" alt="" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"><span style="display:none;align-items:center;justify-content:center;width:100%;height:100%">${item.icon || '🎮'}</span>` : (item.icon || '🎮')}</div>
         <div class="game-name">${item.name}</div>
         <div class="game-desc">${item.desc || 'YuPay · Avtomatik'}</div>
         <div class="game-price">${priceLabel}</div>
@@ -3241,13 +3234,7 @@ html, body, html.light-theme, body.light-theme {
     `).join('');
   }
 
-  const ADMIN_STATS = {
-    '1s': { users: '1 420', blocked: '12', orders: '18', rev: '640 000', prof: '42 500', api: '14/14' },
-    '24s': { users: '1 420', blocked: '14', orders: '142', rev: '5 280 000', prof: '348 000', api: '14/14' },
-    '7k': { users: '1 420', blocked: '38', orders: '914', rev: '34 100 000', prof: '2 290 000', api: '14/14' },
-    '30k': { users: '1 420', blocked: '96', orders: '3 820', rev: '142 500 000', prof: '9 840 000', api: '14/14' },
-    '90k': { users: '1 420', blocked: '164', orders: '10 490', rev: '398 000 000', prof: '27 400 000', api: '14/14' },
-  };
+  // Fake ADMIN_STATS removed (real stats come from /api/health)
   let currentStatRange = '1s';
   function renderAdminStats(range = '1s') {
     return renderAdminStatsV2(range);
@@ -3259,7 +3246,7 @@ html, body, html.light-theme, body.light-theme {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById(`view-${tab}`).classList.add('active');
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    if (tab === 'top') renderTop20();
+    if (tab === 'balance') syncLivePaymentStatus();
     if (tab === 'orders') renderOrders();
     if (tab === 'cabinet') renderCabinet();
     if (tab === 'admin') {
@@ -3424,7 +3411,7 @@ html, body, html.light-theme, body.light-theme {
       return `
       <div class="feat-card" data-feat-id="${item.id}" style="animation-delay:${idx * 55}ms">
         <span class="feat-rank">#${idx + 1}</span>
-        <div class="feat-icon" style="background:${item.color || 'linear-gradient(135deg,#0ea5e9,#2563eb)'}">${item.iconUrl ? `<img class="pd-icon-img" src="${item.iconUrl}" alt="" loading="lazy" onerror="this.remove()">` : (item.icon || '🎮')}</div>
+        <div class="feat-icon" style="background:${item.color || 'linear-gradient(135deg,#0ea5e9,#2563eb)'}">${item.iconUrl ? `<img class="pd-icon-img" src="${item.iconUrl}" alt="" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"><span style="display:none;align-items:center;justify-content:center;width:100%;height:100%">${item.icon || '🎮'}</span>` : (item.icon || '🎮')}</div>
         <div class="feat-name">${item.name}</div>
         <div class="feat-price">${pr}</div>
       </div>`;
@@ -3624,22 +3611,8 @@ html, body, html.light-theme, body.light-theme {
         return;
       }
 
-      if (state.balance < finalPrice) { showToast('❌ Balans yetarli emas!'); return; }
-      state.balance -= finalPrice;
-      const order = {
-        id: 'DEMO-' + Math.floor(100000 + Math.random() * 899999),
-        title: `${selectedItem.name} — ${selectedSku.label}`,
-        service: selectedItem.name, sku: selectedSku.label,
-        platform: 'PayDrop | Donate (DEMO)', playerId: pid,
-        price: finalPrice, priceUsd: selectedSku.priceUsd || null,
-        status: 'delivered',
-        time: `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`, date: dateStr,
-      };
-      state.orders.unshift(order); bumpPopularity(selectedItem.name, 5);
-      saveState(); updateBalanceUI(); renderOrders();
-      document.getElementById('orderModal').classList.remove('open');
-      spawnLightningBolt(); spawnBurst(W / 2, H / 2, 28);
-      openReceipt(order, 5);
+      showToast("⛔ Buyurtma berish uchun avval Python API ni ulang!");
+      return;
     } catch (err) {
       showToast('❌ Server bilan aloqa xatosi');
     } finally {
@@ -3662,28 +3635,232 @@ html, body, html.light-theme, body.light-theme {
 
   renderFeatured();
 
-  // ===== DEPOSIT & PROMO =====
-  let lastDep = 25000;
+  // ===== LIVE DEPOSIT & PROMO (Paydrop_V5.py Integration) =====
+  let lastDep = 0;
+  let activeDepId = null;
+  let depPollTimer = null;
+  let liveEventsSrc = null;
+  const paymentState = {
+    apiOnline: false,
+    paymentReady: false,
+    userbotConnected: false,
+    cardNumber: '',
+    cardHolder: '',
+    watchedBanksCount: 0,
+    maintenance: false,
+    message: ''
+  };
+
+  function getTgAuthHeader() {
+    try {
+      const initData = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData;
+      return initData ? { 'X-Tg-Init-Data': initData } : {};
+    } catch (e) { return {}; }
+  }
+  function getTgUserId() {
+    try {
+      return (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user && window.Telegram.WebApp.initDataUnsafe.user.id) || 0;
+    } catch (e) { return 0; }
+  }
+
+  function renderPaymentStatusBanner() {
+    const el = document.getElementById('payStatusBanner');
+    const btn = document.getElementById('createDepBtn');
+    if (!el) return;
+    if (paymentState.apiOnline && paymentState.paymentReady) {
+      el.style.borderColor = 'rgba(16,185,129,.45)';
+      el.style.color = '#6ee7b7';
+      el.textContent = `🟢 Jonli to'lov faol · ${paymentState.watchedBanksCount || 10} ta bank kuzatilmoqda`;
+      if (btn) btn.disabled = false;
+    } else if (paymentState.maintenance) {
+      el.style.borderColor = 'rgba(245,158,11,.45)';
+      el.style.color = '#fcd34d';
+      el.textContent = "🛠 Texnik ishlar olib borilmoqda — to'lov vaqtincha to'xtatilgan.";
+      if (btn) btn.disabled = true;
+    } else if (paymentState.apiOnline && !paymentState.userbotConnected) {
+      el.style.borderColor = 'rgba(239,68,68,.45)';
+      el.style.color = '#fca5a5';
+      el.textContent = "⛔ To'lov tizimi hozircha ulanmagan (Admin Userbot ulangan emas).";
+      if (btn) btn.disabled = true;
+    } else {
+      el.style.borderColor = 'rgba(239,68,68,.35)';
+      el.style.color = '#fca5a5';
+      el.textContent = "⛔ API ulanmagan — to'lov hozircha ishlamaydi.";
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function syncLivePaymentStatus() {
+    const base = getApiBase();
+    if (!base) {
+      paymentState.apiOnline = false;
+      paymentState.paymentReady = false;
+      paymentState.userbotConnected = false;
+      renderPaymentStatusBanner();
+      return false;
+    }
+    try {
+      const r = await fetch(`${base}/api/payment/status`, { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      paymentState.apiOnline = true;
+      paymentState.paymentReady = !!d.payment_ready;
+      paymentState.userbotConnected = !!d.userbot_connected;
+      paymentState.maintenance = !!d.maintenance;
+      paymentState.watchedBanksCount = Number(d.watched_banks_count || 0);
+      paymentState.cardNumber = d.card_number || state.cardNumber || '';
+      paymentState.cardHolder = d.card_holder || state.cardHolder || '';
+      paymentState.message = d.message || '';
+      if (d.card_number) state.cardNumber = d.card_number;
+      if (d.card_holder) state.cardHolder = d.card_holder;
+      saveState();
+      renderPaymentStatusBanner();
+      return true;
+    } catch (e) {
+      paymentState.apiOnline = false;
+      paymentState.paymentReady = false;
+      renderPaymentStatusBanner();
+      return false;
+    }
+  }
+
+  async function syncLiveMe() {
+    const base = getApiBase();
+    const hdr = getTgAuthHeader();
+    if (!base || !hdr['X-Tg-Init-Data']) return false;
+    try {
+      const r = await fetch(`${base}/api/me`, { headers: hdr, cache: 'no-store' });
+      if (!r.ok) return false;
+      const d = await r.json();
+      if (d.user && typeof d.user.balance_uzs === 'number') {
+        state.balance = Number(d.user.balance_uzs);
+        const nameEl = document.getElementById('cabUserName');
+        const metaEl = document.getElementById('cabUserMeta');
+        if (nameEl) nameEl.textContent = d.user.first_name || 'PayDrop User';
+        if (metaEl) metaEl.textContent = `${d.user.username ? '@' + d.user.username + ' · ' : ''}ID: ${d.user.tg_id}`;
+      }
+      if (Array.isArray(d.orders)) {
+        state.orders = d.orders.map(o => ({
+          id: o.merchant_order_id || o.id || 'PD',
+          title: `${o.product_name || o.service || 'Buyurtma'}${o.sku_name ? ' — ' + o.sku_name : ''}`,
+          price: Number(o.price_uzs || 0),
+          status: o.status || 'pending',
+          time: o.created_at || ''
+        }));
+      }
+      if (Array.isArray(d.saved_players)) {
+        state.savedIds = d.saved_players.map(p => ({ game: p.game || p.service || 'Game', id: p.player_id || p.id || '' }));
+      }
+      saveState();
+      updateBalanceUI();
+      renderOrders();
+      renderCabinet();
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function handleDepositConfirmed(depId, amountUzs) {
+    if (depPollTimer) { clearInterval(depPollTimer); depPollTimer = null; }
+    activeDepId = null;
+    const st = document.getElementById('depLiveStatus');
+    if (st) {
+      st.style.color = '#6ee7b7';
+      st.textContent = `✅ To'lov tasdiqlandi! +${fmt(amountUzs)}`;
+    }
+    syncLiveMe();
+    spawnBurst(W / 2, H / 2, 24);
+    showToast(`✅ To'lov tasdiqlandi: +${fmt(amountUzs)}`);
+  }
+
+  function startDepositPolling(depId) {
+    if (depPollTimer) clearInterval(depPollTimer);
+    activeDepId = depId;
+    depPollTimer = setInterval(async () => {
+      const base = getApiBase();
+      if (!base || !activeDepId) return;
+      try {
+        const r = await fetch(`${base}/api/deposit/status/${encodeURIComponent(activeDepId)}`, { cache: 'no-store' });
+        if (!r.ok) return;
+        const d = await r.json();
+        if (d.status === 'paid' || d.status === 'confirmed' || d.status === 'approved') {
+          handleDepositConfirmed(activeDepId, d.base_amount_uzs || d.exact_amount_uzs || lastDep);
+        }
+      } catch (e) {}
+    }, 3000);
+  }
+
+  function connectLiveEvents() {
+    const base = getApiBase();
+    if (!base || typeof EventSource === 'undefined') return;
+    try { if (liveEventsSrc) liveEventsSrc.close(); } catch (e) {}
+    try {
+      liveEventsSrc = new EventSource(`${base}/api/events`);
+      liveEventsSrc.addEventListener('deposit_paid', (ev) => {
+        try {
+          const data = JSON.parse(ev.data || '{}');
+          if (activeDepId && String(data.id) === String(activeDepId)) {
+            handleDepositConfirmed(activeDepId, data.base_amount_uzs || data.exact_amount_uzs || lastDep);
+          }
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
   document.getElementById('presetAmounts').addEventListener('click', (e) => {
     const b = e.target.closest('.preset-btn');
     if (!b) return;
     document.querySelectorAll('.preset-btn').forEach(x => x.classList.toggle('active', x === b));
     document.getElementById('depositInput').value = b.dataset.amt;
   });
-  document.getElementById('createDepBtn').addEventListener('click', () => {
-    const base = parseInt(document.getElementById('depositInput').value, 10) || 0;
-    if (base < 1000) return showToast('Min 1 000');
-    lastDep = base + Math.floor(1 + Math.random() * 89);
-    document.getElementById('depCardInfo').textContent = `${state.cardNumber} (${state.cardHolder})\nSumma: ${fmt(lastDep)}`;
-    document.getElementById('depositResult').style.display = 'block';
+  document.getElementById('createDepBtn').addEventListener('click', async () => {
+    const baseAmt = parseInt(document.getElementById('depositInput').value, 10) || 0;
+    if (baseAmt < 1000) return showToast("Minimal summa: 1 000 so'm");
+    const apiBase = getApiBase();
+    if (!apiBase) return showToast("⛔ Avval Python API ni ulang!");
+    await syncLivePaymentStatus();
+    if (!paymentState.paymentReady) {
+      return showToast(paymentState.message || "⛔ To'lov tizimi hozircha ulanmagan (Userbot offline)");
+    }
+    const btn = document.getElementById('createDepBtn');
+    const oldTxt = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "⏳ Yaratilmoqda...";
+    try {
+      const resp = await fetch(`${apiBase}/api/deposit/request`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...getTgAuthHeader() },
+        body: JSON.stringify({ amount_uzs: baseAmt, tg_id: getTgUserId() }),
+      });
+      const d = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        showToast(`⛔ ${d.detail || "To'lov yaratib bo'lmadi"}`);
+        return;
+      }
+      lastDep = Number(d.exact_amount_uzs || d.amount_uzs || baseAmt);
+      const card = d.card_number || paymentState.cardNumber || state.cardNumber || '—';
+      const holder = d.card_holder || paymentState.cardHolder || state.cardHolder || '';
+      state.cardNumber = card;
+      state.cardHolder = holder;
+      document.getElementById('depCardInfo').textContent = `${card}${holder ? ' (' + holder + ')' : ''}
+Aniq summa: ${fmt(lastDep)}
+So'rov ID: #${d.id || d.deposit_id || 'LIVE'}`;
+      const st = document.getElementById('depLiveStatus');
+      if (st) {
+        st.style.color = 'var(--cyan-bright)';
+        st.textContent = "⏳ Bank xabari kutilmoqda (jonli)...";
+      }
+      document.getElementById('depositResult').style.display = 'block';
+      const depId = d.id || d.deposit_id;
+      if (depId) startDepositPolling(depId);
+    } catch (e) {
+      showToast("❌ Server bilan aloqa xatosi");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldTxt;
+    }
   });
-  document.getElementById('copyCardBtn').addEventListener('click', () => copyText(state.cardNumber, '📋 OK'));
-  document.getElementById('simulatePayBtn').addEventListener('click', () => {
-    state.balance += lastDep; saveState(); updateBalanceUI();
-    document.getElementById('depositResult').style.display = 'none';
-    spawnBurst(W / 2, H / 2, 22);
-    showToast(`✅ +${fmt(lastDep)}`);
-  });
+  document.getElementById('copyCardBtn').addEventListener('click', () => copyText(state.cardNumber || '', '📋 Karta nusxalandi'));
+  document.getElementById('copyExactAmtBtn')?.addEventListener('click', () => copyText(String(lastDep || 0), '📋 Summa nusxalandi'));
   document.getElementById('applyPromoBtn').addEventListener('click', () => {
     const code = document.getElementById('promoInput').value.trim().toUpperCase();
     const bonus = state.promos[code];
@@ -3782,85 +3959,7 @@ html, body, html.light-theme, body.light-theme {
     }
   });
 
-  // ===== TOP 20 LEADERBOARD =====
-  const TOP_BASE = {
-    day:   [
-      ['@aziz_pubg', 840000, 12], ['@shox_mlbb', 690000, 9], ['@doni_ff', 540000, 7],
-      ['@bek_stars', 480000, 6], ['@sardor_pro', 415000, 5], ['@jasur_x', 390000, 5],
-      ['@umid_uc', 340000, 4], ['@diyor_77', 310000, 4], ['@kamron_g', 280000, 4],
-      ['@ali_donate', 255000, 3], ['@farruh_v', 230000, 3], ['@nodir_99', 210000, 3],
-      ['@elbek_k', 195000, 2], ['@mirzo_t', 180000, 2], ['@islom_z', 165000, 2],
-      ['@otabek_m', 150000, 2], ['@bobur_q', 135000, 2], ['@sanjar_r', 120000, 1],
-      ['@temur_01', 105000, 1], ['@rustam_s', 95000, 1],
-    ],
-  };
-  const TOP_MULT = { day: 1, week: 4.6, month: 16.5, year: 148 };
-  let currentTopPeriod = 'day';
-
-  function renderTop20(period = currentTopPeriod) {
-    currentTopPeriod = period;
-    const m = TOP_MULT[period] || 1;
-    const list = TOP_BASE.day.map(([name, amt, cnt]) => ({
-      name,
-      amt: Math.round(amt * m / 1000) * 1000,
-      cnt: Math.max(1, Math.round(cnt * m)),
-    }));
-    const pod = document.getElementById('topPodium');
-    if (pod) {
-      const order = [list[1], list[0], list[2]];
-      const cls = ['p2', 'p1', 'p3'];
-      const medals = ['🥈', '🥇', '🥉'];
-      pod.innerHTML = order.map((u, i) => `
-        <div class="podium-card ${cls[i]}" style="animation-delay:${i * 80}ms">
-          <div class="podium-medal">${medals[i]}</div>
-          <div class="podium-name">${u.name}</div>
-          <div class="podium-amt">${fmt(u.amt)}</div>
-          <div class="muted" style="font-size:10px">${u.cnt}x</div>
-        </div>
-      `).join('');
-    }
-    const el = document.getElementById('topList');
-    if (el) {
-      el.innerHTML = list.slice(3).map((u, i) => `
-        <div class="top-row">
-          <div style="display:flex;align-items:center;gap:9px;min-width:0">
-            <div class="rank-pill">${i + 4}</div>
-            <div>
-              <div style="font-size:12.5px;font-weight:700">${u.name}</div>
-              <div class="muted" style="font-size:10.5px">${u.cnt} buyurtma</div>
-            </div>
-          </div>
-          <div style="font-size:12px;font-weight:800;color:var(--cyan-bright)">${fmt(u.amt)}</div>
-        </div>
-      `).join('');
-    }
-  }
-  document.getElementById('topPeriodChips')?.addEventListener('click', (e) => {
-    const ch = e.target.closest('.chip');
-    if (!ch) return;
-    document.querySelectorAll('#topPeriodChips .chip').forEach(c => c.classList.toggle('active', c === ch));
-    renderTop20(ch.dataset.period);
-  });
-
-  // ===== 4-VARIANT ADMIN ANALYTICS =====
-  const ADV_STATS = {
-    '1s':  { users: 1420, blocked: 12,  orders: 18,    rev: 640000,    cost: 597500,    prof: 42500,    api: '14/14' },
-    '24s': { users: 1420, blocked: 14,  orders: 142,   rev: 5280000,   cost: 4932000,   prof: 348000,   api: '14/14' },
-    '7k':  { users: 1420, blocked: 38,  orders: 914,   rev: 34100000,  cost: 31810000,  prof: 2290000,  api: '14/14' },
-    '30k': { users: 1420, blocked: 96,  orders: 3820,  rev: 142500000, cost: 132660000, prof: 9840000,  api: '14/14' },
-    '90k': { users: 1420, blocked: 164, orders: 10490, rev: 398000000, cost: 370600000, prof: 27400000, api: '14/14' },
-    '1y':  { users: 1420, blocked: 248, orders: 41200, rev: 1580000000,cost: 1469400000,prof: 110600000,api: '14/14' },
-  };
-  const PROD_STATS = [
-    { name: 'PUBG Mobile', orders: 1420, rev: 58400000, prof: 4088000 },
-    { name: 'Telegram Stars', orders: 980, rev: 31200000, prof: 2184000 },
-    { name: 'Mobile Legends', orders: 640, rev: 24900000, prof: 1743000 },
-    { name: 'Free Fire', orders: 410, rev: 14200000, prof: 994000 },
-    { name: 'Steam Wallet', orders: 220, rev: 9800000, prof: 588000 },
-    { name: 'Genshin Impact', orders: 150, rev: 4000000, prof: 243000 },
-  ];
-  let currentStatView = 'cards';
-
+  // Fake Top 20, ADV_STATS & PROD_STATS completely removed in v6
   function renderAdminStatsV2() {}
 // ===== LIVE PYTHON API + FREECURRENCY USD->UZS =====
 
@@ -4022,7 +4121,9 @@ html, body, html.light-theme, body.light-theme {
         const mapped = mapYupayBrandsToCatalog(data.brands, fxRates.USD_UZS, state.markupPercent);
         if (mapped.length) {
           state.catalog = mapped;
+          saveState();
           renderCatalog();
+          renderFeatured();
           renderAdminProducts();
         }
       }
@@ -4154,6 +4255,9 @@ document.getElementById('fxRefreshBtn')?.addEventListener('click', async () => {
     await checkApiHealth(true);
     await syncLiveRates(false);
     await syncLiveCatalog(false);
+    await syncLivePaymentStatus();
+    await syncLiveMe();
+    connectLiveEvents();
   });
   document.getElementById('apiDisconnectBtn')?.addEventListener('click', () => {
     localStorage.removeItem('paydrop_api_base');
@@ -4167,12 +4271,31 @@ document.getElementById('fxRefreshBtn')?.addEventListener('click', async () => {
   document.getElementById('logsRefreshBtn')?.addEventListener('click', fetchServerLogs);
   document.getElementById('logsClearBtn')?.addEventListener('click', () => { clientLogs.length = 0; renderApiLogs([]); showToast('Loglar tozalandi'); });
 
-  // Boot live sync + 60s auto-refresh for price changes in paydrop.py
-  syncLiveRates(false);
-  syncLiveCatalog(false);
+  // Boot live sync + auto-fill saved API credentials + 60s auto-refresh
+  (function bootApiInputs() {
+    const b = getApiBase();
+    const k = (localStorage.getItem('paydrop_api_key') || '').trim();
+    const ui = document.getElementById('apiUrlInput');
+    const ki = document.getElementById('apiKeyInput');
+    if (ui && b) ui.value = b;
+    if (ki && k) ki.value = k;
+  })();
+  if (getApiBase()) {
+    checkApiHealth(false).then(() => {
+      syncLiveRates(false);
+      syncLiveCatalog(false);
+      syncLivePaymentStatus();
+      syncLiveMe();
+      connectLiveEvents();
+    });
+  } else {
+    renderPaymentStatusBanner();
+  }
   setInterval(() => {
     if (getApiBase()) {
+      checkApiHealth(false);
       syncLiveCatalog(false);
+      syncLivePaymentStatus();
     }
   }, 60000);
 
