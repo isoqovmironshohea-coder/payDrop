@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>PayDrop | Donate — Telegram Mini App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2017,6 +2017,151 @@ html, body, html.light-theme, body.light-theme {
 #introSkipBtn { background: #ffd84d !important; color: #0f172a !important; border: 0 !important; font-weight: 900 !important; }
 #pinModal .modal-sheet { background: #ffffff !important; color: #0c1f17 !important; border: 0 !important; }
 
+
+/* =====================================================================
+   FULL MOBILE & TELEGRAM MINI APP RESPONSIVENESS POLISH
+   ===================================================================== */
+html, body {
+  overflow-x: hidden !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+.app-shell {
+  width: 100% !important;
+  max-width: 480px !important;
+  min-height: 100dvh !important;
+  padding: calc(10px + env(safe-area-inset-top)) 12px calc(92px + env(safe-area-inset-bottom)) !important;
+  box-sizing: border-box !important;
+}
+.bottom-nav {
+  width: min(456px, calc(100% - 16px)) !important;
+  bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+  padding: 6px !important;
+  border-radius: 22px !important;
+}
+.nav-btn {
+  min-height: 48px !important;
+  padding: 6px 2px !important;
+  font-size: 10.5px !important;
+}
+.topbar {
+  gap: 6px !important;
+  padding: 8px 10px !important;
+  flex-wrap: nowrap !important;
+}
+.brand-row {
+  gap: 8px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.header-right {
+  gap: 5px !important;
+  flex: 0 0 auto !important;
+}
+.balance-pill {
+  padding: 7px 10px !important;
+  font-size: 11px !important;
+  max-width: 118px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.lang-btn {
+  padding: 4px 5px !important;
+  font-size: 10px !important;
+}
+.hero-banner {
+  min-height: 196px !important;
+}
+.hero-overlay {
+  padding: 16px !important;
+  padding-right: 136px !important;
+}
+.pd-hero-parachute {
+  width: 132px !important;
+  height: 170px !important;
+  right: 2px !important;
+  top: 8px !important;
+}
+.btn-main, .btn-sec {
+  min-height: 44px !important;
+}
+.input, .select, .search-input {
+  font-size: 16px !important; /* Prevents iOS auto-zoom on focus */
+  min-height: 44px !important;
+}
+@media (max-width: 390px) {
+  .brand-title { font-size: 15px !important; }
+  .brand-sub { font-size: 9.5px !important; }
+  .brand-avatar { width: 34px !important; height: 34px !important; border-radius: 10px !important; }
+  .icon-btn { width: 30px !important; height: 30px !important; font-size: 13px !important; }
+  .hero-title { font-size: 24px !important; }
+  .hero-sub { font-size: 11.5px !important; }
+  .hero-overlay { padding-right: 112px !important; }
+  .pd-hero-parachute { width: 108px !important; height: 140px !important; top: 18px !important; }
+  .feat-name { font-size: 10px !important; }
+  .feat-price { font-size: 9.5px !important; }
+  .game-name { font-size: 13px !important; }
+  .game-desc { font-size: 10.5px !important; }
+  .pd-rcp-title { font-size: 25px !important; }
+  #receiptCard { padding: 18px 14px 16px !important; }
+}
+@media (min-width: 520px) {
+  .app-shell {
+    margin: 14px auto !important;
+    border-radius: 30px !important;
+  }
+}
+
+
+/* ===== PAYDROP V6: PREMIUM EMERALD PAYMENT CARD, PROMO CHIPS & CUSTOM SVG NAV ===== */
+.pd-pay-card{
+  position:relative;overflow:hidden;border-radius:20px;padding:18px 18px 16px;
+  background:linear-gradient(135deg,#0d5336 0%,#083824 58%,#062518 100%);
+  color:#f4fbf7;border:1px solid rgba(255,216,77,0.22);
+  box-shadow:0 14px 32px rgba(7,47,30,0.24),inset 0 1px 0 rgba(255,255,255,0.16);
+  margin:10px 0 12px;
+}
+.pd-pay-card::before{
+  content:"";position:absolute;right:-34px;top:-44px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,216,77,0.28),rgba(255,216,77,0) 68%);pointer-events:none;
+}
+.pd-pay-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;position:relative;z-index:1;}
+.pd-card-chip{width:34px;height:24px;border-radius:6px;background:linear-gradient(135deg,#ffd84d,#e3a922);box-shadow:inset 0 0 0 1px rgba(0,0,0,0.18);}
+.pd-live-dot{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.16);color:#e9fff3;}
+.pd-live-dot i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,0.25);display:inline-block;animation:pdPulse 1.6s infinite;}
+.pd-live-dot.off i{background:#f87171;box-shadow:0 0 0 4px rgba(248,113,113,0.22);animation:none;}
+@keyframes pdPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.72}}
+.pd-card-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(17px,4.8vw,21px);font-weight:700;letter-spacing:.1em;margin:6px 0 12px;position:relative;z-index:1;word-spacing:4px;}
+.pd-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;position:relative;z-index:1;}
+.pd-card-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.68;margin-bottom:2px;}
+.pd-card-val{font-size:13px;font-weight:700;letter-spacing:.03em;}
+.pd-fx-pill{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
+  padding:4px 10px;border-radius:999px;margin-left:auto;
+  background:rgba(11,67,43,0.09);color:#0b432b;border:1px solid rgba(11,67,43,0.18);
+}
+.pd-exact-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(11,67,43,0.07);border:1.5px dashed rgba(11,67,43,0.32);
+  border-radius:14px;padding:12px 14px;margin:10px 0;
+}
+.pd-exact-amt{font-size:18px;font-weight:800;color:#0b432b;font-variant-numeric:tabular-nums;}
+.pd-promo-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+.pd-promo-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;
+  background:rgba(11,67,43,0.08);border:1px solid rgba(11,67,43,0.2);
+  color:#0b432b;font-size:12px;font-weight:700;cursor:pointer;transition:transform .12s,background .15s;
+}
+.pd-promo-chip:active{transform:scale(0.95);background:rgba(11,67,43,0.16);}
+.pd-promo-chip span.bonus{background:#0b432b;color:#ffd84d;padding:2px 7px;border-radius:999px;font-size:10px;}
+.nav-btn .ico svg{width:20px;height:20px;display:block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.pd-status-bar{
+  display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+  margin:8px 0 10px;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--pd-border,#d5e5de);background:rgba(255,255,255,0.68);
+}
+.pd-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.pd-cancel-dep{margin-top:8px;width:100%;min-height:42px;border-radius:12px;border:1px solid rgba(220,38,38,0.28);background:rgba(220,38,38,0.07);color:#b91c1c;font-weight:700;font-size:13px;cursor:pointer;}
+
 </style>
 
 
@@ -2170,31 +2315,71 @@ html, body, html.light-theme, body.light-theme {
   <!-- ===== TAB 2: BALANCE ===== -->
   <section class="view" id="view-balance">
     <div class="panel">
-      <h2 id="tBalTitle"></h2>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+        <h2 id="tBalTitle" style="margin:0"></h2>
+        <span class="pd-fx-pill" id="fxModePill">◈ USD rejimi</span>
+      </div>
       <p class="muted" id="tBalSub" style="margin:0 0 10px"></p>
+
+      <div id="payStatusBanner" class="pd-status-bar">⟡ To'lov tizimi holati tekshirilmoqda...</div>
+
       <div class="preset-row" id="presetAmounts">
         <button class="preset-btn" data-amt="10000">10k</button>
         <button class="preset-btn active" data-amt="25000">25k</button>
         <button class="preset-btn" data-amt="50000">50k</button>
         <button class="preset-btn" data-amt="100000">100k</button>
       </div>
-      <input class="input" type="number" id="depositInput" value="25000" min="1000">
-      <div id="payStatusBanner" class="muted" style="font-size:12px;margin:8px 0 10px;padding:9px 11px;border-radius:11px;border:1px solid var(--border);background:rgba(15,23,42,.35)">⏳ To'lov tizimi holati tekshirilmoqda...</div>
+      <input class="input" type="number" id="depositInput" value="25000" min="1000" inputmode="numeric">
       <button class="btn-main" id="createDepBtn"></button>
+
       <div id="depositResult" style="display:none;margin-top:12px">
-        <div class="code-box" id="depCardInfo" style="white-space:pre-line"></div>
-        <div id="depLiveStatus" class="muted" style="font-size:12px;margin:8px 0;text-align:center">⏳ Bank xabari kutilmoqda (jonli)...</div>
-        <button class="btn-sec" id="copyCardBtn"></button>
-        <button class="btn-sec" id="copyExactAmtBtn" style="margin-top:6px">📋 Aniq summani nusxalash</button>
+        <div class="pd-pay-card">
+          <div class="pd-pay-card-top">
+            <div class="pd-card-chip"></div>
+            <span class="pd-live-dot" id="depCardLiveDot"><i></i> JONLI</span>
+          </div>
+          <div class="pd-card-num" id="depCardNumberShow">8600 •••• •••• ••••</div>
+          <div class="pd-card-foot">
+            <div>
+              <div class="pd-card-lbl">Karta egasi</div>
+              <div class="pd-card-val" id="depCardHolderShow">PAYDROP</div>
+            </div>
+            <div style="text-align:right">
+              <div class="pd-card-lbl">So'rov</div>
+              <div class="pd-card-val" id="depReqIdShow">#LIVE</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pd-exact-box">
+          <div>
+            <div class="pd-card-lbl" style="color:#526b60;opacity:1">Aniq o'tkazma summasi</div>
+            <div class="pd-exact-amt" id="depExactAmtShow">—</div>
+          </div>
+          <button class="btn-sec" id="copyExactAmtBtn" style="width:auto;padding:8px 12px;margin:0;min-height:40px">⧉ Nusxa</button>
+        </div>
+
+        <div class="code-box" id="depCardInfo" style="display:none;white-space:pre-line"></div>
+        <div id="depLiveStatus" class="muted" style="font-size:12px;margin:8px 0;text-align:center;font-weight:600">⟡ Bank xabari jonli kutilmoqda...</div>
+
+        <div class="pd-btn-row">
+          <button class="btn-sec" id="copyCardBtn" style="margin:0;min-height:44px">⧉ Kartani nusxalash</button>
+          <button class="btn-sec" id="checkDepNowBtn" style="margin:0;min-height:44px">↻ Tekshirish</button>
+        </div>
+        <button class="pd-cancel-dep" id="cancelDepBtn" type="button">✕ So'rovni bekor qilish</button>
       </div>
     </div>
 
     <div class="panel">
-      <h2 id="tPromoTitle"></h2>
-      <div style="display:flex;gap:8px">
-        <input class="input" id="promoInput" style="margin:0">
-        <button class="btn-sec" id="applyPromoBtn" style="width:120px;flex-shrink:0"></button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+        <h2 id="tPromoTitle" style="margin:0"></h2>
+        <button class="icon-btn" id="refreshPromosBtn" type="button" title="Yangilash" style="min-width:34px;min-height:34px">↻</button>
       </div>
+      <div style="display:flex;gap:8px">
+        <input class="input" id="promoInput" style="margin:0;text-transform:uppercase" autocomplete="off">
+        <button class="btn-sec" id="applyPromoBtn" style="width:120px;flex-shrink:0;margin:0;min-height:44px"></button>
+      </div>
+      <div id="activePromosWrap" class="pd-promo-list"></div>
       <p class="muted" id="tPromoHint" style="margin:8px 0 0"></p>
     </div>
   </section>
@@ -2350,10 +2535,10 @@ html, body, html.light-theme, body.light-theme {
 
 <!-- BOTTOM NAV (No Admin tab here!) -->
 <nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="shop"><span class="ico">🛍</span><span id="navShop"></span></button>
-  <button class="nav-btn" data-tab="balance"><span class="ico">💳</span><span id="navBalance"></span></button>
-  <button class="nav-btn" data-tab="orders"><span class="ico">📦</span><span id="navOrders"></span></button>
-  <button class="nav-btn" data-tab="cabinet"><span class="ico">👤</span><span id="navCabinet"></span></button>
+  <button class="nav-btn active" data-tab="shop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span id="navShop"></span></button>
+  <button class="nav-btn" data-tab="balance"><span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span><span id="navBalance"></span></button>
+  <button class="nav-btn" data-tab="orders"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span id="navOrders"></span></button>
+  <button class="nav-btn" data-tab="cabinet"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span><span id="navCabinet"></span></button>
 </nav>
 
 <!-- ORDER MODAL -->
@@ -2372,7 +2557,7 @@ html, body, html.light-theme, body.light-theme {
       <div class="scan-line"></div>
       <span id="scanText"></span>
     </div>
-    <div class="sku-search-wrap"><span class="sku-search-icon">🔍</span><input type="text" class="input sku-search-input" id="skuSearchInput" placeholder="Paket qidirish (660, Prime, Elite...)" autocomplete="off"><span class="sku-count-hint" id="skuCountHint"></span></div>
+    <div class="sku-search-wrap"><span class="sku-search-icon">⌕</span><input type="text" class="input sku-search-input" id="skuSearchInput" placeholder="Paket qidirish (660, Prime, Elite...)" autocomplete="off"><span class="sku-count-hint" id="skuCountHint"></span></div>
     <div class="sku-grid" id="skuGrid"></div>
     <button class="btn-main" id="confirmBuyBtn"></button>
   </div>
@@ -2381,7 +2566,7 @@ html, body, html.light-theme, body.light-theme {
 <!-- ADMIN PIN MODAL (Triggered by 10 taps on PayDrop logo) -->
 <div class="modal-backdrop center" id="pinModal">
   <div class="modal-sheet" style="max-width:340px;text-align:center">
-    <div style="font-size:32px;margin-bottom:6px">🔐</div>
+    <div style="font-size:28px;margin-bottom:6px;color:#0b432b">⟐</div>
     <h2 style="margin:0 0 6px;justify-content:center" id="tPinTitle"></h2>
     <p class="muted" id="tPinSub" style="margin:0 0 12px"></p>
     <input class="input" type="password" inputmode="numeric" id="pinInput" placeholder="••••••••••••" style="text-align:center;font-size:18px;letter-spacing:0.2em">
@@ -3170,6 +3355,7 @@ html, body, html.light-theme, body.light-theme {
 
   // ===== UI RENDERERS =====
   function updateBalanceUI() {
+    if (typeof updateFxModeUI === 'function') { updateFxModeUI(); return; }
     document.getElementById('headerBalanceBtn').textContent = fmt(state.balance);
   }
   function renderRegionChips() {
@@ -3310,19 +3496,52 @@ html, body, html.light-theme, body.light-theme {
     }
     return s?.priceUzs ?? calcPrice(s?.price || 0);
   }
+  window.fxConnected = false;
+  window.currencyMode = 'USD';
+
+  function fmtUsd(usdVal) {
+    const n = Number(usdVal) || 0;
+    return '$' + n.toFixed(2);
+  }
   function fmtApiPrice(s, uzsVal) {
     const lang = (state && state.lang) || 'uz';
     const rate = Number(fxRates.USD_UZS) || 12900;
-    if (lang === 'en') {
-      const usd = (s && s.priceUsd != null) ? Number(s.priceUsd) * (1 + (Number(state.markupPercent) || 0) / 100) : (uzsVal / rate);
-      return '$' + usd.toFixed(2);
+    const rawUsd = (s && s.priceUsd != null) ? Number(s.priceUsd) * (1 + (Number(state.markupPercent) || 0) / 100) : (uzsVal / rate);
+    // If FX API is NOT connected -> always show USD everywhere!
+    if (!window.fxConnected || window.currencyMode === 'USD') {
+      return fmtUsd(rawUsd);
     }
+    if (lang === 'en') return fmtUsd(rawUsd);
     if (lang === 'ru') {
       const rubRate = Number(fxRates.RUB) || 92;
-      const rub = Math.round((uzsVal / rate) * rubRate);
-      return rub.toLocaleString('ru-RU') + ' ₽';
+      return Math.round((uzsVal / rate) * rubRate).toLocaleString('ru-RU') + ' ₽';
     }
     return fmt(uzsVal);
+  }
+  function updateFxModeUI() {
+    const pill = document.getElementById('fxModePill');
+    if (pill) {
+      if (window.fxConnected && window.currencyMode === 'UZS') {
+        pill.textContent = `◈ 1$ = ${Number(fxRates.USD_UZS || 12900).toLocaleString('uz-UZ')} so'm`;
+        pill.style.background = 'rgba(16,185,129,0.14)';
+        pill.style.color = '#065f46';
+        pill.style.borderColor = 'rgba(16,185,129,0.3)';
+      } else {
+        pill.textContent = '◇ USD rejimi (FX API yo‘q)';
+        pill.style.background = 'rgba(245,158,11,0.14)';
+        pill.style.color = '#92400e';
+        pill.style.borderColor = 'rgba(245,158,11,0.32)';
+      }
+    }
+    const balEl = document.getElementById('headerBalanceBtn');
+    if (balEl) {
+      if (!window.fxConnected || window.currencyMode === 'USD') {
+        const rate = Number(fxRates.USD_UZS) || 12900;
+        balEl.textContent = fmtUsd((Number(state.balance) || 0) / rate);
+      } else {
+        balEl.textContent = fmt(state.balance);
+      }
+    }
   }
   function applyPlayerPlaceholder(item) {
     const inp = document.getElementById('playerIdInput');
@@ -3593,7 +3812,15 @@ html, body, html.light-theme, body.light-theme {
         });
         const data = await resp.json().catch(() => ({}));
         if (typeof pushClientLog === 'function') pushClientLog('POST', '/api/orders', resp.status, 0);
-        if (!resp.ok) { showToast(`❌ Buyurtma rad etildi: ${data.detail || 'HTTP ' + resp.status}`); return; }
+        if (!resp.ok) {
+          const msg = String(data.detail || 'HTTP ' + resp.status);
+          if (resp.status === 402 || msg.toLowerCase().includes('pul yo')) {
+            showToast("◈ API da pul yo'q! Iltimos, adminga murojaat qiling.");
+          } else {
+            showToast(`◈ Buyurtma rad etildi: ${msg}`);
+          }
+          return;
+        }
         const order = {
           id: data.merchant_order_id || data.order_id || ('PD-' + Math.floor(100000 + Math.random() * 899999)),
           title: `${selectedItem.name} — ${selectedSku.label}`,
@@ -3838,19 +4065,26 @@ html, body, html.light-theme, body.light-theme {
       }
       lastDep = Number(d.exact_amount_uzs || d.amount_uzs || baseAmt);
       const card = d.card_number || paymentState.cardNumber || state.cardNumber || '—';
-      const holder = d.card_holder || paymentState.cardHolder || state.cardHolder || '';
+      const holder = d.card_holder || paymentState.cardHolder || state.cardHolder || 'PAYDROP';
       state.cardNumber = card;
       state.cardHolder = holder;
-      document.getElementById('depCardInfo').textContent = `${card}${holder ? ' (' + holder + ')' : ''}
-Aniq summa: ${fmt(lastDep)}
-So'rov ID: #${d.id || d.deposit_id || 'LIVE'}`;
+      const depId = d.id || d.deposit_id || null;
+      activeDepId = depId;
+      const cnEl = document.getElementById('depCardNumberShow');
+      const chEl = document.getElementById('depCardHolderShow');
+      const reqEl = document.getElementById('depReqIdShow');
+      const exEl = document.getElementById('depExactAmtShow');
+      if (cnEl) cnEl.textContent = card;
+      if (chEl) chEl.textContent = holder;
+      if (reqEl) reqEl.textContent = '#' + (depId || 'LIVE');
+      if (exEl) exEl.textContent = fmt(lastDep);
+      document.getElementById('depCardInfo').textContent = `${card} (${holder}) — ${fmt(lastDep)} — #${depId || 'LIVE'}`;
       const st = document.getElementById('depLiveStatus');
       if (st) {
-        st.style.color = 'var(--cyan-bright)';
-        st.textContent = "⏳ Bank xabari kutilmoqda (jonli)...";
+        st.style.color = '#0b432b';
+        st.textContent = "⟡ Bank xabari jonli kutilmoqda...";
       }
       document.getElementById('depositResult').style.display = 'block';
-      const depId = d.id || d.deposit_id;
       if (depId) startDepositPolling(depId);
     } catch (e) {
       showToast("❌ Server bilan aloqa xatosi");
@@ -3861,15 +4095,89 @@ So'rov ID: #${d.id || d.deposit_id || 'LIVE'}`;
   });
   document.getElementById('copyCardBtn').addEventListener('click', () => copyText(state.cardNumber || '', '📋 Karta nusxalandi'));
   document.getElementById('copyExactAmtBtn')?.addEventListener('click', () => copyText(String(lastDep || 0), '📋 Summa nusxalandi'));
-  document.getElementById('applyPromoBtn').addEventListener('click', () => {
-    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  async function loadActivePromos() {
+    const wrap = document.getElementById('activePromosWrap');
+    if (!wrap) return;
+    const base = getApiBase();
+    if (!base) { wrap.innerHTML = ''; return; }
+    try {
+      const r = await fetch(`${base}/api/promocodes/active`, { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json();
+      const items = d.items || [];
+      if (!items.length) { wrap.innerHTML = ''; return; }
+      wrap.innerHTML = items.map(p => {
+        const bTxt = p.bonus_uzs > 0 ? `+${fmt(p.bonus_uzs)}` : (p.discount_percent ? `-${p.discount_percent}%` : 'BONUS');
+        return `<button type="button" class="pd-promo-chip" data-promo-code="${String(p.code || '').replace(/"/g, '')}"><span>✦ ${p.code}</span><span class="bonus">${bTxt}</span></button>`;
+      }).join('');
+      wrap.querySelectorAll('.pd-promo-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('promoInput');
+          if (inp) inp.value = btn.getAttribute('data-promo-code') || '';
+        });
+      });
+    } catch (_) {}
+  }
+
+  document.getElementById('refreshPromosBtn')?.addEventListener('click', () => {
+    loadActivePromos();
+    showToast('↻ Promokodlar yangilandi');
+  });
+  document.getElementById('checkDepNowBtn')?.addEventListener('click', async () => {
+    if (!activeDepId) return showToast('Avval to‘lov so‘rovi yarating');
+    const base = getApiBase();
+    if (!base) return;
+    try {
+      const r = await fetch(`${base}/api/deposit/status/${activeDepId}`, { cache: 'no-store' });
+      const d = await r.json().catch(() => ({}));
+      if (d.status === 'paid') {
+        handleDepositConfirmed(d);
+      } else {
+        showToast(`⟡ Holat: ${d.status || 'pending'} (bank xabari kutilmoqda)`);
+      }
+    } catch (_) { showToast('◈ Tekshirishda xato'); }
+  });
+  document.getElementById('cancelDepBtn')?.addEventListener('click', async () => {
+    if (!activeDepId) { document.getElementById('depositResult').style.display = 'none'; return; }
+    const base = getApiBase();
+    try {
+      if (base) await fetch(`${base}/api/deposit/cancel/${activeDepId}`, { method: 'POST' });
+    } catch (_) {}
+    activeDepId = null;
+    document.getElementById('depositResult').style.display = 'none';
+    showToast('✕ To‘lov so‘rovi bekor qilindi');
+  });
+
+  document.getElementById('applyPromoBtn').addEventListener('click', async () => {
+    const code = (document.getElementById('promoInput').value || '').trim().toUpperCase();
+    if (!code) return showToast('◈ Promokod kiriting');
+    const base = getApiBase();
+    if (base) {
+      try {
+        const r = await fetch(`${base}/api/promocode/apply`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...getTgAuthHeader() },
+          body: JSON.stringify({ code, tg_id: getTgUserId() }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) { showToast(`◈ ${d.detail || 'Promokod yaroqsiz'}`); return; }
+        if (d.new_balance_uzs != null) state.balance = Number(d.new_balance_uzs);
+        else if (d.bonus_uzs) state.balance += Number(d.bonus_uzs);
+        saveState(); updateBalanceUI();
+        spawnBurst(W / 2, H / 3, 22);
+        showToast(`✦ +${fmt(d.bonus_uzs || 0)} (${code})`);
+        loadActivePromos();
+        return;
+      } catch (_) {}
+    }
     const bonus = state.promos[code];
-    if (!bonus) return showToast('❌ Promo?');
-    if (state.usedPromos.includes(code)) return showToast('⚠️ Used');
+    if (!bonus) return showToast('◈ Promokod topilmadi (API ni ulang)');
+    if (state.usedPromos.includes(code)) return showToast('◇ Avval ishlatilgan');
     state.usedPromos.push(code); state.balance += bonus; saveState(); updateBalanceUI();
     spawnBurst(W / 2, H / 3, 20);
-    showToast(`🎉 +${fmt(bonus)}`);
+    showToast(`✦ +${fmt(bonus)}`);
   });
+  setTimeout(() => { if (typeof loadActivePromos === 'function') loadActivePromos(); if (typeof updateFxModeUI === 'function') updateFxModeUI(); }, 900);
 
   // ===== KABINET & THEME =====
   function applyTheme() {
@@ -4085,12 +4393,18 @@ So'rov ID: #${d.id || d.deposit_id || 'LIVE'}`;
       const r = await fetch(`${base}/api/rates?refresh=${force ? 'true' : 'false'}`, { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
-      if (data.usd_uzs) fxRates.USD_UZS = Number(data.usd_uzs);
+      window.fxConnected = !!data.fx_connected;
+      window.currencyMode = data.currency_mode || (window.fxConnected ? 'UZS' : 'USD');
+      if (data.raw_usd_uzs) fxRates.USD_UZS = Number(data.raw_usd_uzs);
+      else if (data.usd_uzs && window.fxConnected) fxRates.USD_UZS = Number(data.usd_uzs);
       if (data.rates) {
         for (const k of ['EUR', 'RUB', 'GBP', 'TRY', 'KZT']) {
           if (data.rates[k] != null) fxRates[k] = Number(data.rates[k]);
         }
       }
+      if (typeof updateFxModeUI === 'function') updateFxModeUI();
+      if (typeof renderCatalog === 'function') renderCatalog();
+      if (typeof renderSkus === 'function' && selectedItem) renderSkus();
       const note = document.getElementById('fxNote');
       if (note) {
         note.textContent = data.rates?.fallback
