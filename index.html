@@ -2627,6 +2627,126 @@ body.intro-active .bottom-nav,
     animation:none !important;
   }
 }
+
+/* ===== MOBILE MODAL & CHECKOUT FIXES ===== */
+.modal-backdrop {
+  z-index: 2000 !important;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) !important;
+  align-items: flex-end !important;
+}
+.modal-backdrop.center { align-items: center !important; }
+body:has(.modal-backdrop.open) .bottom-nav,
+body.modal-open .bottom-nav {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+.modal-sheet {
+  width: 100% !important;
+  max-width: 500px !important;
+  max-height: 92dvh !important;
+  overflow-y: auto !important;
+  padding: 16px 14px calc(18px + env(safe-area-inset-bottom)) !important;
+  border-radius: 22px 22px 18px 18px !important;
+  -webkit-overflow-scrolling: touch;
+}
+#orderModal .sku-grid {
+  max-height: 44dvh;
+  overflow-y: auto;
+  padding-right: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+#orderModal #confirmBuyBtn {
+  position: sticky;
+  bottom: 0;
+  z-index: 12;
+  margin-top: 12px !important;
+  min-height: 52px !important;
+  font-size: 15px !important;
+  width: 100% !important;
+}
+.scan-box::before,
+.scan-box::after,
+.scan-box .scan-line {
+  display: none !important;
+  content: none !important;
+}
+.stars-custom-box {
+  background: #F1F4FF;
+  border: 2.5px solid #0B1B66;
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  box-shadow: 3px 3px 0 #0B1B66;
+}
+.stars-custom-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+.stars-custom-row input {
+  flex: 1;
+  margin: 0 !important;
+  min-height: 42px;
+  font-weight: 800;
+  font-size: 15px;
+}
+.stars-custom-price {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: #0B1B66;
+  background: #FFE14D;
+  border: 2px solid #0B1B66;
+  border-radius: 12px;
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+.bal-redirect-box {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 2.5px solid #DC2626;
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  box-shadow: 3px 3px 0 #DC2626;
+  text-align: center;
+}
+.bal-redirect-btn {
+  margin-top: 8px;
+  background: #FFE14D;
+  color: #0B1B66;
+  border: 2.5px solid #0B1B66;
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-weight: 800;
+  font-size: 13px;
+  width: 100%;
+  box-shadow: 2px 2px 0 #0B1B66;
+  cursor: pointer;
+}
+.sku-card {
+  cursor: pointer;
+  min-height: 54px;
+  padding: 11px 12px !important;
+}
+.sku-card.selected {
+  background: #FFE14D !important;
+  color: #0B1B66 !important;
+  border: 3px solid #0B1B66 !important;
+  box-shadow: 3px 3px 0 #0B1B66 !important;
+}
+@media (max-width: 480px) {
+  .topbar { padding: 8px 10px !important; }
+  .brand-title { font-size: 15px !important; }
+  .balance-pill { font-size: 12px !important; padding: 6px 10px !important; }
+  .lang-btn, .icon-btn { min-width: 34px !important; height: 34px !important; padding: 0 7px !important; }
+  #checkPlayerBtn { width: 96px !important; font-size: 13px !important; }
+}
 </style>
 
 
@@ -4018,16 +4138,93 @@ body.intro-active .bottom-nav,
     const isTg = nm.includes('telegram') || nm.includes('stars') || item.cat === 'telegram';
     inp.placeholder = isTg ? '@username kiriting (masalan: @ali)' : (typeof I18N !== 'undefined' && I18N[state.lang] ? I18N[state.lang].playerPh : "O'yinchi ID raqami");
   }
+  const STAR_PRICE_USD_EACH = 0.015; // ~$0.75 per 50 Stars (official Telegram/API baseline)
+  const STARS_PRESETS = [50, 100, 250, 500, 1000, 2500];
+
+  function isStarsVariableItem(item) {
+    if (!item) return false;
+    const nm = String(item.name || '').toLowerCase();
+    const skus = Array.isArray(item.skus) ? item.skus : [];
+    const hasVar = skus.some(s => String(s.label || '').toLowerCase().includes('любое') || ((!s.priceUsd || Number(s.priceUsd) <= 0) && (!s.priceUzs || Number(s.priceUzs) <= 0)));
+    return (nm.includes('stars') || nm.includes('звезд')) && hasVar;
+  }
+
+  function makeStarSku(qty, baseId) {
+    const q = Math.max(50, Math.round(Number(qty) || 50));
+    const rate = Number(state.usdRate || window.FX_USD_UZS) || 12900;
+    const markup = 1 + (Number(state.markupPercent) || 0) / 100;
+    const pUsd = +(q * STAR_PRICE_USD_EACH).toFixed(2);
+    const pUzs = Math.ceil((pUsd * markup * rate) / 100) * 100;
+    return {
+      id: baseId || ('stars_' + q),
+      label: `${q.toLocaleString('uz-UZ').replace(/,/g, ' ')} Stars`,
+      priceUsd: pUsd,
+      priceUzs: pUzs,
+      price: pUsd,
+      quantity: q,
+      _isStarPreset: true,
+    };
+  }
+
   function renderSkus() {
     const grid = document.getElementById('skuGrid');
     const qInput = document.getElementById('skuSearchInput');
     const countEl = document.getElementById('skuCountHint');
-    const allSkus = selectedItem && Array.isArray(selectedItem.skus) ? selectedItem.skus : [];
+    const rawSkus = selectedItem && Array.isArray(selectedItem.skus) ? selectedItem.skus : [];
+    const baseVarSku = rawSkus.find(s => String(s.label || '').toLowerCase().includes('любое') || (!s.priceUsd && !s.priceUzs)) || rawSkus[0];
+
+    // Special Telegram Stars 50+ preset tariffs + custom input (never 0 so'm!)
+    if (isStarsVariableItem(selectedItem)) {
+      const baseId = baseVarSku ? baseVarSku.id : 'stars_var';
+      const presets = STARS_PRESETS.map(q => makeStarSku(q, `${baseId}__q${q}`));
+      const q = qInput ? qInput.value.trim().toLowerCase() : '';
+      const filtered = q ? presets.filter(s => s.label.toLowerCase().includes(q) || String(s.quantity).includes(q)) : presets;
+      if (!selectedSku || (!selectedSku._isStarPreset && String(selectedSku.label || '').toLowerCase().includes('любое'))) {
+        selectedSku = presets[0]; // default 50 Stars
+      }
+      if (countEl) countEl.textContent = `${filtered.length} ta`;
+      const curQty = (selectedSku && selectedSku.quantity >= 50) ? selectedSku.quantity : 50;
+      const curCustom = makeStarSku(curQty, `${baseId}__custom`);
+      grid.innerHTML = filtered.map(s => {
+        const exactUzs = s.priceUzs;
+        const isSel = selectedSku && selectedSku.quantity === s.quantity;
+        return `
+        <div class="sku-card ${isSel ? 'selected' : ''}" data-sku="${s.id}" data-star-qty="${s.quantity}">
+          <div style="font-size:13.5px;font-weight:800">⭐ ${s.label}${s.quantity === 50 ? ' <span style="font-size:10px;background:#FF4D2E;color:#fff;padding:1px 6px;border-radius:999px;margin-left:4px">MIN</span>' : ''}</div>
+          <div style="font-size:12.5px;font-weight:700;color:#0B1B66;margin-top:3px">${fmtApiPrice(s, exactUzs)} <span class="usd-sub">($${Number(s.priceUsd).toFixed(2)})</span></div>
+        </div>`;
+      }).join('') + `
+      <div class="stars-custom-box" style="grid-column:1 / -1">
+        <div style="font-size:12px;font-weight:800;color:#0B1B66">✏️ Boshqa miqdor (eng kami: 50 Stars)</div>
+        <div class="stars-custom-row">
+          <input type="number" inputmode="numeric" id="starsCustomQty" class="input" min="50" max="100000" value="${curQty}" placeholder="50+ Stars">
+          <span class="stars-custom-price" id="starsCustomPrice">${fmtApiPrice(curCustom, curCustom.priceUzs)}</span>
+        </div>
+      </div>`;
+
+      const cInp = document.getElementById('starsCustomQty');
+      const cPrice = document.getElementById('starsCustomPrice');
+      if (cInp) {
+        cInp.addEventListener('click', (ev) => ev.stopPropagation());
+        cInp.addEventListener('input', () => {
+          const val = parseInt(cInp.value, 10);
+          if (!isNaN(val) && val >= 50) {
+            selectedSku = makeStarSku(val, baseId);
+            if (cPrice) cPrice.textContent = fmtApiPrice(selectedSku, selectedSku.priceUzs);
+            grid.querySelectorAll('.sku-card').forEach(el => el.classList.toggle('selected', Number(el.dataset.starQty) === val));
+          } else if (cPrice) {
+            cPrice.textContent = 'Min 50 ⭐';
+          }
+        });
+      }
+      return;
+    }
+
     const q = qInput ? qInput.value.trim().toLowerCase() : '';
     const filtered = q
-      ? allSkus.filter(s => String(s.label || '').toLowerCase().includes(q) || String(s.priceUsd || '').includes(q))
-      : allSkus;
-    if (countEl) countEl.textContent = q ? `${filtered.length}/${allSkus.length}` : `${allSkus.length} ta`;
+      ? rawSkus.filter(s => String(s.label || '').toLowerCase().includes(q) || String(s.priceUsd || '').includes(q))
+      : rawSkus;
+    if (countEl) countEl.textContent = q ? `${filtered.length}/${rawSkus.length}` : `${rawSkus.length} ta`;
     if (!filtered.length) {
       grid.innerHTML = `<div class="sku-empty">«${q}» bo'yicha paket topilmadi</div>`;
       return;
@@ -4038,7 +4235,7 @@ body.intro-active .bottom-nav,
       <div class="sku-card ${selectedSku?.id === s.id ? 'selected' : ''} ${s.outOfStock ? 'sku-oos' : ''}" data-sku="${s.id}">
         ${s.outOfStock ? '<span class="sku-oos-pill">Tugagan</span>' : ''}
         <div style="font-size:13px;font-weight:700">${s.label}</div>
-        <div style="font-size:12px;color:#7dd3fc;margin-top:3px">${fmtApiPrice(s, exactUzs)}${s.priceUsd ? `<span class="usd-sub">($${Number(s.priceUsd).toFixed(2)} · API)</span>` : ''}</div>
+        <div style="font-size:12px;color:#0B1B66;margin-top:3px;font-weight:700">${fmtApiPrice(s, exactUzs)}${s.priceUsd ? `<span class="usd-sub">($${Number(s.priceUsd).toFixed(2)} · API)</span>` : ''}</div>
       </div>`;
     }).join('');
   }
@@ -4049,10 +4246,17 @@ body.intro-active .bottom-nav,
   document.getElementById('skuGrid').addEventListener('click', (e) => {
     const c = e.target.closest('.sku-card');
     if (!c) return;
+    if (c.dataset.starQty) {
+      const baseVar = (selectedItem.skus || [])[0];
+      selectedSku = makeStarSku(Number(c.dataset.starQty), baseVar ? baseVar.id : 'stars_var');
+      renderSkus();
+      return;
+    }
     selectedSku = selectedItem.skus.find(s => s.id === c.dataset.sku);
     renderSkus();
   });
-  document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('orderModal').classList.remove('open'));
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => { if (window._balRedirTimer) { clearInterval(window._balRedirTimer); window._balRedirTimer = null; } const b = document.getElementById('balRedirectNotice'); if (b) b.remove(); document.getElementById('orderModal').classList.remove('open'); });
   document.getElementById('orderModal').addEventListener('click', (e) => { if (e.target.id === 'orderModal') e.currentTarget.classList.remove('open'); });
   // ===== TOP 6 FEATURED (AUTO-TRENDING + ADMIN OVERRIDE) =====
   const DEFAULT_TOP6 = ['PUBG Mobile', 'Free Fire', 'Mobile Legends', 'Standoff 2', 'Roblox', 'Telegram Stars'];
@@ -4299,9 +4503,52 @@ body.intro-active .bottom-nav,
     const oldText = btn.textContent;
     btn.disabled = true; btn.textContent = '⏳ Tekshirilmoqda...';
     try {
+      // Telegram Stars minimum 50 check
+      if (selectedSku._isStarPreset && Number(selectedSku.quantity) < 50) {
+        showToast("⭐ Telegram Stars eng kami 50 ta bo'lishi kerak!");
+        return;
+      }
       const okId = await verifyPlayerId(pid);
       if (!okId) { showToast("❌ Player ID topilmadi yoki noto'g'ri!"); return; }
-      const finalPrice = (typeof apiBaseUzs === 'function') ? apiBaseUzs(selectedSku) : (selectedSku.priceUzs ?? calcPrice(selectedSku.price));
+      const finalPrice = selectedSku._isStarPreset
+        ? Number(selectedSku.priceUzs)
+        : ((typeof apiBaseUzs === 'function') ? apiBaseUzs(selectedSku) : (selectedSku.priceUzs ?? calcPrice(selectedSku.price)));
+
+      // 1-QADAM: OLDIN FOYDALANUVCHI BALANSI TEKSHIRILADI (API EMAS!)
+      if (Number(state.balance || 0) < Number(finalPrice || 0)) {
+        const sheet = document.querySelector('#orderModal .modal-sheet');
+        let box = document.getElementById('balRedirectNotice');
+        if (!box && sheet) {
+          box = document.createElement('div');
+          box.id = 'balRedirectNotice';
+          box.className = 'bal-redirect-box';
+          sheet.insertBefore(box, document.getElementById('confirmBuyBtn'));
+        }
+        let secs = 5;
+        const goTopUp = () => {
+          if (window._balRedirTimer) { clearInterval(window._balRedirTimer); window._balRedirTimer = null; }
+          if (box) box.remove();
+          document.getElementById('orderModal').classList.remove('open');
+          if (typeof switchTab === 'function') switchTab('balance');
+        };
+        if (window._balRedirTimer) clearInterval(window._balRedirTimer);
+        const renderBox = () => {
+          if (!box) return;
+          box.innerHTML = `❌ <b>Balansingizda mablag' yetarli emas!</b><br>Kerak: <b>${fmt(finalPrice)}</b> · Bor: <b>${fmt(state.balance || 0)}</b><br>💳 Iltimos, hisobingizni to'ldiring — <b>${secs} soniyadan</b> keyin to'lov sahifasiga o'tasiz...<br><button type="button" class="bal-redirect-btn" id="goTopUpNowBtn">💳 Hozir to'ldirish</button>`;
+          const gb = document.getElementById('goTopUpNowBtn');
+          if (gb) gb.onclick = goTopUp;
+        };
+        renderBox();
+        showToast("💳 Balans yetarli emas! 5 soniyadan keyin to'ldirish sahifasiga o'tasiz.");
+        window._balRedirTimer = setInterval(() => {
+          secs--;
+          if (secs <= 0) { goTopUp(); } else { renderBox(); }
+        }, 1000);
+        return;
+      }
+      const oldBox = document.getElementById('balRedirectNotice');
+      if (oldBox) oldBox.remove();
+      if (window._balRedirTimer) { clearInterval(window._balRedirTimer); window._balRedirTimer = null; }
       const now = new Date();
       const dateStr = `${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
 
@@ -4311,10 +4558,11 @@ body.intro-active .bottom-nav,
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-Tg-Init-Data': initData },
           body: JSON.stringify({
-            sku_id: String(selectedSku.id || ''),
+            sku_id: String(selectedSku.id || '').split('__')[0],
             brand: String(selectedItem.name || ''),
             title: `${selectedItem.name} — ${selectedSku.label}`,
             price_usd: String(selectedSku.priceUsd || 0),
+            quantity: selectedSku.quantity ? Number(selectedSku.quantity) : undefined,
             fulfillment_data: { player_id: pid },
           }),
         });
