@@ -2747,6 +2747,49 @@ body.modal-open .bottom-nav {
   .lang-btn, .icon-btn { min-width: 34px !important; height: 34px !important; padding: 0 7px !important; }
   #checkPlayerBtn { width: 96px !important; font-size: 13px !important; }
 }
+
+/* ===== ULTRA-LIGHT 60 FPS MOBILE PERFORMANCE MODE ===== */
+*, *::before, *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#rainCanvas, #frontRainCanvas, #fxCanvas, #introRainCanvas,
+.aurora-layer, .sunbeam-layer, .lightning-flash, .theme-wave, .intro-storm-glow {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.game-card, .feat-card {
+  will-change: auto !important;
+  transform-style: flat !important;
+  content-visibility: auto;
+  contain-intrinsic-size: 140px 150px;
+  transition: transform .16s ease, box-shadow .16s ease !important;
+}
+.game-card::after, .feat-card::after {
+  display: none !important;
+}
+/* Disable heavy continuous animations on phones / touch devices */
+@media (hover: none), (max-width: 768px) {
+  .xaos-tape .tape-track { animation-duration: 28s !important; }
+  .game-card:hover, .feat-card:hover { animation: none !important; }
+  .game-card:hover .game-icon, .feat-card:hover .feat-icon { animation: none !important; }
+  .game-card:active, .feat-card:active {
+    transform: translate(2px, 2px) scale(0.97) !important;
+    box-shadow: 1px 1px 0 #0B1B66 !important;
+  }
+}
+/* Crisp wiggle only on desktop mouse hover */
+@media (hover: hover) and (pointer: fine) {
+  .game-card:hover, .feat-card:hover {
+    transform: translate(-2px, -4px) rotate(0deg) scale(1.03) !important;
+    box-shadow: 6px 6px 0 #0B1B66 !important;
+  }
+}
+/* Hide any user-facing Partner API card/section if present */
+#partnerApiSection, .partner-api-card, [data-section="partner-api"] {
+  display: none !important;
+}
 </style>
 
 
@@ -5382,7 +5425,7 @@ document.getElementById('fxRefreshBtn')?.addEventListener('click', async () => {
 
 <script>
 (function initXaosCardMotion(){
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if ((window.matchMedia && (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(hover: none)').matches))) return;
   const SEL = '.game-card, .feat-card';
   let activeCard = null;
   document.addEventListener('pointermove', function(e){
@@ -5415,6 +5458,114 @@ document.getElementById('fxRefreshBtn')?.addEventListener('click', async () => {
       activeCard = null;
     }
   }, { passive: true });
+})();
+</script>
+
+<script>
+(function initLivePriceSync(){
+  let es = null;
+  let lastSig = '';
+  let syncing = false;
+
+  async function refreshPricesNow(notifyUser){
+    if (syncing || typeof getApiBase !== 'function') return;
+    const base = getApiBase();
+    if (!base) return;
+    syncing = true;
+    try {
+      const url = base.replace(/\/+$/, '') + '/api/catalog?_t=' + Date.now();
+      const resp = await fetch(url, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (!data || !Array.isArray(data.brands) || !data.brands.length) return;
+
+      if (data.usd_rate) state.usdRate = Number(data.usd_rate);
+      if (data.markup_percent != null) state.markupPercent = Number(data.markup_percent);
+      if (typeof data.fx_connected === 'boolean') window.fxConnected = data.fx_connected;
+      if (data.currency_mode) window.currencyMode = data.currency_mode;
+
+      // Update live SKU prices inside state.catalog in-place (super fast, no flicker!)
+      const skuMap = {};
+      for (const b of data.brands) {
+        for (const p of (b.products || [])) {
+          for (const s of (p.skus || [])) {
+            const sid = String(s.id || s.sku_id || '');
+            if (sid && s.price_uzs != null) skuMap[sid] = Number(s.price_uzs);
+          }
+        }
+      }
+      if (Array.isArray(state.catalog)) {
+        for (const item of state.catalog) {
+          let minP = Infinity;
+          for (const s of (item.skus || [])) {
+            const sid = String(s.id || '').split('__')[0];
+            if (skuMap[sid] != null) s.priceUzs = skuMap[sid];
+            const pv = Number(s.priceUzs || 0);
+            if (pv > 0 && pv < minP) minP = pv;
+          }
+          if (minP < Infinity) item.minPriceUzs = minP;
+        }
+      }
+
+      if (typeof renderFeatured === 'function') renderFeatured();
+      if (typeof renderCatalog === 'function') renderCatalog();
+      const modal = document.getElementById('orderModal');
+      if (modal && modal.classList.contains('open') && typeof renderSkus === 'function') {
+        renderSkus();
+      }
+      if (notifyUser && typeof showToast === 'function') {
+        showToast('💱 Narxlar jonli yangilandi!');
+      }
+    } catch (_) {
+    } finally {
+      syncing = false;
+    }
+  }
+
+  async function pollConfigSig(){
+    if (typeof getApiBase !== 'function') return;
+    const base = getApiBase();
+    if (!base) return;
+    try {
+      const r = await fetch(base.replace(/\/+$/, '') + '/api/config?_t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const c = await r.json();
+      const sig = `${c.usd_rate}|${c.markup_percent}|${c.fixed_add_uzs}|${c.currency_mode}`;
+      if (lastSig && sig !== lastSig) {
+        lastSig = sig;
+        await refreshPricesNow(true);
+      } else if (!lastSig) {
+        lastSig = sig;
+      }
+    } catch (_) {}
+  }
+
+  function connectSSE(){
+    if (typeof EventSource === 'undefined' || typeof getApiBase !== 'function') return;
+    const base = getApiBase();
+    if (!base) return;
+    if (es) return;
+    try {
+      es = new EventSource(base.replace(/\/+$/, '') + '/api/events');
+      es.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === 'prices_updated' || msg.type === 'fx_mode_changed') {
+            refreshPricesNow(true);
+          }
+        } catch (_) {}
+      };
+      es.onerror = () => {
+        try { es.close(); } catch (_) {}
+        es = null;
+        setTimeout(connectSSE, 8000);
+      };
+    } catch (_) {}
+  }
+
+  window.paydropRefreshPrices = refreshPricesNow;
+  setTimeout(() => { connectSSE(); pollConfigSig(); }, 1800);
+  setInterval(() => { if (!document.hidden) pollConfigSig(); }, 15000);
 })();
 </script>
 </body>
